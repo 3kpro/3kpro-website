@@ -20,6 +20,40 @@ export type MarketplaceItem = {
   }[]
 }
 
+export type MarketplaceExternalListing = {
+  id: string
+  name: string
+  tagline: string
+  description: string
+  features: string[]
+  status: string
+  url: string
+  action: string
+}
+
+export const marketplaceExternalListings: MarketplaceExternalListing[] = [
+  {
+    id: 'red-tape',
+    name: 'Red Tape',
+    tagline: 'Governance for AI agents',
+    description: 'Set rules for what AI agents can change, require checks before handoff, and review their activity in one audit trail.',
+    features: ['Protected-resource policies', 'Session and audit logs'],
+    status: 'Hosted app',
+    url: 'https://redtape.dev/',
+    action: 'Visit Red Tape',
+  },
+  {
+    id: 'misfire',
+    name: 'misfire',
+    tagline: 'Skill diagnostics for AI agents',
+    description: 'Find overlapping skill triggers and see why an agent might pick the wrong skill before you run it.',
+    features: ['Trigger simulation', 'Skill collision detection'],
+    status: 'Public GitHub repo',
+    url: 'https://github.com/3kpro/misfire',
+    action: 'View on GitHub',
+  },
+]
+
 export const marketplaceItems: MarketplaceItem[] = [
   // TIER 1: SaaS PRODUCTS (Subscriptions)
   {
@@ -371,7 +405,7 @@ export const marketplaceItems: MarketplaceItem[] = [
     slug: 'cloud-ledger',
     name: 'Cloud Ledger',
     tagline: 'Azure Waste Audit',
-    description: 'Self-service Azure audit tool for SMBs. Identify idle VMs, unattached disks, and unused IPs. Save 20-40% on your Azure bill instantly — no agents, no consultants.',
+    description: 'Audit your Azure resources for idle virtual machines, unattached disks, and unused IP addresses that may be costing you money.',
     features: [
       'Secure Read-Only Azure Connection',
       'Waste Detection (Idle VMs, Unattached Disks, Unused IPs)',

@@ -1,3 +1,8 @@
+## 2026-12-08 - Marketplace catalog refresh
+
+- Add Red Tape and misfire to the marketplace with direct links to the hosted app and the public tool repository.
+- Keep FairMerge marked as beta, clarify the Cloud Ledger description, and simplify the marketplace copy.
+
 ## 2026-11-08 - KITT final delivery acceptance
 
 SAGE repaired demonstrated KITT workflow/access/source/browser gaps. Default and

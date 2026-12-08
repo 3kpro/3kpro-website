@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { marketplaceItems } from '@/lib/data/marketplace'
+import { marketplaceExternalListings, marketplaceItems } from '@/lib/data/marketplace'
 import ProductCard from '@/components/marketplace/ProductCard'
 import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
@@ -7,7 +7,7 @@ import SiteFooter from '@/components/SiteFooter'
 export const metadata: Metadata = {
   alternates: { canonical: "https://3kpro.services/marketplace" },
   title: 'Marketplace | 3KPRO',
-  description: 'Discover premium apps, micro-SaaS, and workflows built by 3KPRO.',
+  description: 'Explore software from 3KPRO for Azure cost audits, code review, and AI agent governance.',
 }
 
 export default function MarketplacePage() {
@@ -22,14 +22,12 @@ export default function MarketplacePage() {
       <main>
         {/* Marketplace header */}
         <header className="pghead">
-          <div className="eyebrow">Deployment repository</div>
           <h1>
-            Premium <span className="amb">software</span><br />
+            3KPRO <span className="amb">software</span><br />
             <span className="out">&amp; tools.</span>
           </h1>
           <p>
-            Direct acquisition of structural digital assets. A curated collection of
-            micro-SaaS, AI frameworks, and architectural workflows from the 3KPRO ecosystem.
+            Tools for reviewing code, auditing Azure costs, and governing AI agents.
           </p>
         </header>
 
@@ -37,11 +35,10 @@ export default function MarketplacePage() {
         <section>
           <div className="wrap tight">
             <div className="sec-head">
-              <span className="tagchip">01 / Direct acquisition</span>
-              <h2 className="h2">Available <span className="out">products.</span></h2>
+              <h2 className="h2">Products and <span className="out">tools.</span></h2>
             </div>
             <div className="prod-grid">
-              {items.map((item) => (
+              {[...items, ...marketplaceExternalListings].map((item) => (
                 <ProductCard item={item} key={item.id} />
               ))}
             </div>
