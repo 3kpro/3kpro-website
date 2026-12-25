@@ -1,98 +1,98 @@
 import Link from 'next/link'
 import { ArrowUpRight, Check, Scale } from 'lucide-react'
+import GuidedNeedsHelper from '@/components/parascan/GuidedNeedsHelper'
 import ParascanStyles from '@/components/parascan/ParascanStyles'
 import RedactionWorkbench from '@/components/parascan/RedactionWorkbench'
+import VectorFlowShowcase from '@/components/parascan/VectorFlowShowcase'
 import { SITE_CONFIG } from '@/lib/seo/site'
-
-const pipelineStages = [
-  {
-    num: '01',
-    title: 'PDF Extraction & Chunking',
-    detail: 'Splits contracts, NDAs, and leases into 512-word overlapping passages.',
-    tag: 'pypdf',
-  },
-  {
-    num: '02',
-    title: 'Embeddings & Vector Search',
-    detail: 'Indexes passages locally with binary quantization for fast clause recall.',
-    tag: 'FAISS',
-  },
-  {
-    num: '03',
-    title: 'Deterministic Guardrail Gate',
-    detail: 'Intercepts legal-advice and lawsuit prompts before invoking the model.',
-    tag: 'Rule Check',
-  },
-  {
-    num: '04',
-    title: 'Cited Multi-Agent Readout',
-    detail: 'Returns structured answers tied directly back to your document text.',
-    tag: 'CrewAI RAG',
-  },
-] as const
 
 const steps = [
   {
     num: '01',
-    title: 'Redact & Upload',
-    desc: 'Strip SSNs, account numbers, or client names using the local browser tool below, then upload your PDF to the beta workspace.',
+    title: 'Drop In Your PDF (Or Click a Sample)',
+    desc: 'Upload a contract, lease, NDA, or job offer. If you just want to look around first, load one of the built-in sample contracts in one click.',
   },
   {
     num: '02',
-    title: 'Match Complexity',
-    desc: 'Choose the analysis tier suited to the document — from standard NDAs and vendor agreements up to dense multi-party filings.',
+    title: 'Click Plain-English Checkups',
+    desc: 'Tap ready-made buttons like "Any hidden traps?", "How do I cancel?", or "What am I agreeing to?" instead of guessing what legal terms to search for.',
   },
   {
     num: '03',
-    title: 'Interrogate Clauses',
-    desc: 'Ask direct questions about renewal dates, caps, indemnities, or obligations and review structured findings backed by source text.',
+    title: 'Read the Answer + Exact Paragraph',
+    desc: 'Every summary points directly back to the exact paragraph in your document so you can verify dates, fees, and obligations with your own eyes.',
+  },
+] as const
+
+const jargonExamples = [
+  {
+    jargon:
+      '"Agreement shall automatically renew for successive 12-month Renewal Terms unless written notice is delivered 90 calendar days prior..."',
+    plain:
+      'Calendar trap: Miss the 90-day cancellation window and you are locked in for another full year.',
+  },
+  {
+    jargon:
+      '"Aggregate cumulative liability of Provider shall not exceed fees actually paid during the six (6) months preceding the claim..."',
+    plain:
+      'Damage cap: Even if a mistake costs your business more, their payout is capped at 6 months of fees.',
+  },
+  {
+    jargon:
+      '"Client may terminate for convenience after 12 months upon 60 days notice and payment of 50% of remaining monthly fees..."',
+    plain:
+      'Exit price tag: Walking away early costs half of every remaining month left on the contract.',
   },
 ] as const
 
 const tiers = [
   {
     id: 'scan',
-    option: 'Tier A',
+    option: 'Everyday Docs',
     name: 'SCAN',
-    subtitle: 'Routine Review',
+    subtitle: 'Quick Fine-Print Check',
     model: 'Gemini 2.0 Flash',
     badge: 'Fast',
     accent: false,
-    description: 'Clean, straightforward agreements where you need quick clause lookups and plain-English summaries.',
-    examples: ['Standard NDAs', 'Employment letters', 'Simple leases', 'Basic vendor terms'],
+    description:
+      'Short, everyday agreements where you want plain-English answers on dates, fees, and basic obligations.',
+    examples: ['Standard NDAs', 'Job offer letters', 'Apartment leases', 'Simple vendor quotes'],
   },
   {
     id: 'pro',
-    option: 'Tier B',
+    option: 'Business Contracts',
     name: 'PRO',
-    subtitle: 'Multi-Clause Logic',
+    subtitle: 'Multi-Section Rules',
     model: 'GPT-4o Mini',
     badge: 'Balanced',
     accent: false,
-    description: 'Multi-party agreements with nested cross-references, renewal triggers, and conditional obligations.',
-    examples: ['Partnership agreements', 'Licensing terms', 'Service MSAs', 'Settlement drafts'],
+    description:
+      'Business contracts where renewal triggers, cancellation penalties, and liability limits cross-reference each other.',
+    examples: ['Vendor service MSAs', 'Software licenses', 'Commercial leases', 'Contractor agreements'],
   },
   {
     id: 'premium',
-    option: 'Tier C',
+    option: 'Long Documents',
     name: 'PREMIUM',
-    subtitle: 'Complex Filings',
+    subtitle: 'Dense Policies & Exhibits',
     model: 'Claude Sonnet',
     badge: 'Deep',
     accent: true,
-    description: 'Longer regulatory, compliance, or intellectual-property documents demanding structured cross-checking.',
-    examples: ['Compliance policies', 'IP licensing', 'Multi-jurisdiction docs', 'Dense exhibits'],
+    description:
+      'Longer agreements, schedules, and compliance riders where you need thorough cross-checking across dozens of pages.',
+    examples: ['Franchise agreements', 'IP & licensing riders', 'Compliance policies', 'Multi-part exhibits'],
   },
   {
     id: 'counsel',
-    option: 'Tier D',
+    option: 'Enterprise Roadmap',
     name: 'COUNSEL',
-    subtitle: 'Heavyweight Context',
+    subtitle: 'Multi-File Bundles',
     model: 'Claude Opus',
     badge: 'Planned',
     accent: false,
-    description: 'High-context review lane reserved for briefs, due-diligence bundles, and post-beta enterprise workspaces.',
-    examples: ['Court briefs', 'Appellate filings', 'M&A diligence', 'Large exhibits'],
+    description:
+      'Planned post-beta workspace for large document packets and private firm deployments.',
+    examples: ['Deal rooms', 'Purchase packets', 'Large exhibits', 'Private firm cloud'],
   },
 ] as const
 
@@ -111,7 +111,7 @@ export default function ParascanPage() {
           <div>
             <span className="tag">Open Beta</span>
             <span>
-              Free during testing — use redacted or sample documents while ParaScan is in public beta.
+              Free to try — built for everyday people and small business owners reading contracts before signing.
             </span>
           </div>
           <a href={`${SITE_CONFIG.emailHref}?subject=ParaScan.AI%20Beta%20Feedback`}>
@@ -126,16 +126,24 @@ export default function ParascanPage() {
           <div className="ps-eyebrow">
             <span className="dot" aria-hidden="true" />
             <Scale size={13} aria-hidden="true" />
-            <span>ParaScan.AI // Legal Document Analysis</span>
+            <span>ParaScan.AI // Contract Reader for Non-Lawyers</span>
           </div>
 
           <h1 className="ps-title">
-            Read Dense Contracts. <span className="amb">Flag Risk Fast.</span>
+            Understand Any Contract. <span className="amb">Flag Risk Fast.</span>
           </h1>
 
-          <p className="ps-lead">
-            A focused AI document analysis tool from 3K Pro Services. Upload a PDF, ask targeted questions about clauses and obligations, and review structured findings gated by deterministic legal-advice guardrails.
+          <p className="ps-plain-kicker">
+            Know what you are actually agreeing to before you sign a lease, vendor contract, NDA, or job offer.
           </p>
+
+          <p className="ps-lead">
+            Drop in a PDF and ask questions in everyday English. ParaScan translates stiff legal paragraphs into clear takeaways, highlights auto-renewals, exit fees, and liability caps, and shows you the exact section in your file behind every answer.
+          </p>
+
+          <div className="ps-tech-line">
+            Contract &amp; Legal Document Interrogation Workspace — Cited RAG + Deterministic Guardrails
+          </div>
 
           <div className="ps-ctas">
             <a
@@ -146,53 +154,49 @@ export default function ParascanPage() {
             >
               Launch ParaScan Beta <ArrowUpRight size={15} aria-hidden="true" />
             </a>
-            <a href="#preflight" className="btn ghost">
-              Try Redaction Pre-Flight ↓
+            <a href="#guided-start" className="btn ghost">
+              Help Me Choose Where to Start ↓
             </a>
           </div>
 
           <div className="ps-trust" aria-label="Beta highlights">
-            <span><Check size={13} aria-hidden="true" /> Free during beta</span>
-            <span><Check size={13} aria-hidden="true" /> PDF upload workflow</span>
-            <span><Check size={13} aria-hidden="true" /> Pre-LLM guardrails</span>
+            <span><Check size={13} aria-hidden="true" /> Free during open beta</span>
+            <span><Check size={13} aria-hidden="true" /> Sample contracts built in</span>
+            <span><Check size={13} aria-hidden="true" /> Quotes exact paragraphs</span>
           </div>
 
           <div className="ps-notice">
-            <strong>Beta privacy posture:</strong> The hosted beta is not end-to-end encrypted. Use the local browser redaction tool below — or mock documents — before uploading any client text.
+            <strong>Plain-English boundary:</strong> ParaScan is an automated contract reader for everyday clarity, not a lawyer or legal advice. Hide SSNs or private client details with the local scrubber below before uploading sensitive drafts.
           </div>
         </div>
 
-        <aside className="ps-console" aria-label="ParaScan analysis pipeline overview">
-          <div className="ps-console-bar">
-            <span>Pipeline // Architecture</span>
-            <span className="live">Beta</span>
-          </div>
-          <div className="ps-pipe">
-            {pipelineStages.map((stage) => (
-              <div className="ps-pipe-step" key={stage.num}>
-                <span className="ps-pipe-num">{stage.num}</span>
-                <div>
-                  <strong>{stage.title}</strong>
-                  <span>{stage.detail}</span>
-                </div>
-                <span className="ps-pipe-tag">{stage.tag}</span>
-              </div>
-            ))}
-          </div>
-          <div className="ps-console-foot">
-            <span>Not legal advice</span>
-            <span>A 3K Pro Services Lab Tool</span>
-          </div>
-        </aside>
+        <VectorFlowShowcase appUrl={appUrl} />
       </header>
 
-      {/* 01 / How It Works */}
-      <section style={{ background: 'var(--panel)', borderTop: '1px solid var(--line)' }}>
+      {/* 01 / Guided 3-Question Needs Helper */}
+      <section id="guided-start" style={{ background: 'var(--panel)', borderTop: '1px solid var(--line)' }}>
         <div className="wrap">
           <div className="sec-head">
-            <span className="tagchip">01 / Workflow</span>
+            <span className="tagchip">01 / Guided Start</span>
             <h2 className="h2">
-              Three Clean Steps <span className="out">from PDF to Answers</span>
+              Tell Us What You Have. <span className="out">Get Your Checklist.</span>
+            </h2>
+          </div>
+          <p className="lede" style={{ marginTop: -24, marginBottom: 30 }}>
+            First time reviewing a contract? Pick your document type and top concern below. We will point you to the right screen and pre-load three plain-English questions to ask first.
+          </p>
+
+          <GuidedNeedsHelper appUrl={appUrl} />
+        </div>
+      </section>
+
+      {/* 02 / Plain-English Workflow + Translation Examples */}
+      <section style={{ borderTop: '1px solid var(--line)' }}>
+        <div className="wrap">
+          <div className="sec-head">
+            <span className="tagchip">02 / What It Does</span>
+            <h2 className="h2">
+              Turns Fine Print Into <span className="out">Clear Decisions</span>
             </h2>
           </div>
 
@@ -205,33 +209,44 @@ export default function ParascanPage() {
               </div>
             ))}
           </div>
+
+          <div className="ps-translate-grid" aria-label="Examples of legal text translated into plain English">
+            {jargonExamples.map((item) => (
+              <div className="ps-trans-card" key={item.plain}>
+                <div className="ps-trans-bad">What the contract says</div>
+                <div className="ps-trans-jargon">{item.jargon}</div>
+                <div className="ps-trans-good">What ParaScan tells you</div>
+                <p className="ps-trans-plain">{item.plain}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 02 / Interactive Pre-Flight Feature */}
-      <section id="preflight" style={{ borderTop: '1px solid var(--line)' }}>
+      {/* 03 / Local Browser Private Info Scrubber & Safety Boundary Demo */}
+      <section id="preflight" style={{ background: 'var(--panel)', borderTop: '1px solid var(--line)' }}>
         <div className="wrap">
           <div className="sec-head">
-            <span className="tagchip">02 / Interactive Pre-Flight</span>
+            <span className="tagchip">03 / Privacy &amp; Safety Pre-Flight</span>
             <h2 className="h2">
-              Redact &amp; Test Guardrails <span className="out">Locally First</span>
+              Hide Personal Numbers <span className="out">Right in Your Browser</span>
             </h2>
           </div>
           <p className="lede" style={{ marginTop: -24, marginBottom: 32 }}>
-            Before uploading a document to the beta, scan pasted text right in your browser for SSNs, EINs, emails, phone numbers, dollar figures, and account numbers — or test how ParaScan&apos;s deterministic pre-LLM guardrail intercepts legal-advice requests.
+            Want to remove Social Security numbers, Tax IDs, phone numbers, emails, account numbers, or dollar amounts before sharing a draft? Paste any clause below — everything in this box runs on your own device and never uploads to a server.
           </p>
 
           <RedactionWorkbench />
         </div>
       </section>
 
-      {/* 03 / Complexity Tiers */}
-      <section style={{ background: 'var(--panel)', borderTop: '1px solid var(--line)' }}>
+      {/* 04 / Complexity Guide */}
+      <section style={{ borderTop: '1px solid var(--line)' }}>
         <div className="wrap">
           <div className="sec-head">
-            <span className="tagchip">03 / Analysis Tiers</span>
+            <span className="tagchip">04 / Document Types</span>
             <h2 className="h2">
-              Roadmap Complexity <span className="out">Matching Guide</span>
+              Built for Everyday Agreements <span className="out">&amp; Dense Filings</span>
             </h2>
           </div>
 
@@ -257,52 +272,57 @@ export default function ParascanPage() {
         </div>
       </section>
 
-      {/* 04 / Compliance & Final CTA */}
-      <section style={{ borderTop: '1px solid var(--line)' }}>
+      {/* 05 / Plain-English Boundaries & Launch CTA */}
+      <section style={{ background: 'var(--panel)', borderTop: '1px solid var(--line)' }}>
         <div className="wrap">
           <div className="ps-notes">
             <div className="ps-note">
-              <h3>Not Legal Counsel</h3>
+              <h3>A Smart Reader — Not a Lawyer</h3>
               <p>
-                ParaScan summarizes and locates text inside uploaded files. It is not a law firm and does not give legal opinions, represent parties, or file documents.
+                ParaScan helps regular people read and question their own paperwork faster. It cannot give legal advice, tell you whether to sue, or act as an attorney.
               </p>
             </div>
             <div className="ps-note">
-              <h3>Human Review Required</h3>
+              <h3>Verify High-Stakes Decisions</h3>
               <p>
-                Always verify critical deadlines, indemnities, and statutory citations directly against the original agreement or a licensed Oklahoma/U.S. attorney.
+                Always check quoted sections against your original PDF. When big money, property, or disputes are on the line, bring the flagged clauses to a licensed attorney.
               </p>
             </div>
             <div className="ps-note">
-              <h3>Private Deployment Option</h3>
+              <h3>Private Company Setup</h3>
               <p>
-                Need document analysis hosted inside your own firm&apos;s cloud or Compliance AI Workspace? Request a private architecture assessment below.
+                Want a private version of ParaScan running inside your own business or office cloud? Ask about a custom 3K Pro AI Workspace setup.
               </p>
             </div>
           </div>
 
           <div className="ps-cta-box">
-            <span className="tagchip">04 / Launch Beta</span>
+            <span className="tagchip">05 / Try It Free</span>
             <h2>
-              Test ParaScan.AI <span className="amb">Free During Beta</span>
+              Read Your Next Contract <span className="amb">With Clear Eyes</span>
             </h2>
             <p>
-              Try the live hosted workspace with sample or redacted documents, then share what worked or what broke directly with James. Pricing will be introduced after the open beta concludes.
+              Open the free beta workspace to upload a PDF or click through a built-in sample contract in seconds.
             </p>
             <div className="ps-cta-actions">
               <a
-                href={appUrl}
+                href={`${appUrl.replace(/\/$/, '')}/?sample=vendor_msa`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn"
               >
-                Launch ParaScan Beta <ArrowUpRight size={15} aria-hidden="true" />
+                Try With Sample Contract <ArrowUpRight size={15} aria-hidden="true" />
               </a>
-              <Link href="/marketplace" className="btn ghost">
-                ← Back to Marketplace
-              </Link>
+              <a
+                href={appUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn ghost"
+              >
+                Upload My Own PDF <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
               <Link href="/services/ai-workspace-implementation" className="btn ghost">
-                Private Firm Workspace
+                Private Business Setup
               </Link>
             </div>
           </div>

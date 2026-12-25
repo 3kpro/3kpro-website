@@ -5,14 +5,14 @@ import { SITE_CONFIG } from '@/lib/seo/site'
 const pageUrl = 'https://3kpro.services/parascanai'
 
 export const metadata: Metadata = {
-  title: 'ParaScan.AI — Legal Document Analysis & Redaction | 3K Pro Services',
+  title: 'ParaScan.AI — Plain-English Contract Reader & Risk Spotter | 3K Pro Services',
   description:
-    'Analyze PDFs, contracts, NDAs, and leases with cited AI answers and deterministic legal-advice guardrails. Includes a local browser redaction tool. Free open beta from 3K Pro Services.',
+    'Understand any PDF contract, lease, NDA, or job offer in plain English before you sign. Spots auto-renewals, exit fees, and liability caps with exact paragraph quotes, plus a local browser personal-info scrubber.',
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: 'ParaScan.AI — Legal Document Analysis | 3K Pro Services',
+    title: 'ParaScan.AI — Plain-English Contract Reader | 3K Pro Services',
     description:
-      'Modern legal document analysis with cited answers, deterministic guardrails, and a local browser pre-flight redaction tool.',
+      'Upload a contract, lease, or NDA and get plain-English answers backed by exact quotes from your PDF. Free open beta from 3K Pro Services.',
     url: pageUrl,
     siteName: SITE_CONFIG.name,
     locale: 'en_US',
@@ -28,9 +28,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ParaScan.AI — Legal Document Analysis | 3K Pro Services',
+    title: 'ParaScan.AI — Plain-English Contract Reader | 3K Pro Services',
     description:
-      'Upload PDFs, ask targeted questions, and verify sensitive data locally before testing. Free open beta by 3K Pro Services.',
+      'Understand contracts, leases, and NDAs in plain English with exact paragraph quotes and local personal-info scrubbing.',
     images: ['/og-image.png'],
   },
 }
@@ -43,7 +43,7 @@ const softwareJsonLd = {
   operatingSystem: 'Web',
   url: pageUrl,
   description:
-    'AI legal document analysis tool with PDF chunking, vector retrieval, deterministic compliance guardrails, and a local client-side redaction pre-flight utility.',
+    'Plain-English contract and legal document reader that spots renewal traps, exit fees, and liability caps with cited passages, deterministic non-attorney guardrails, and a local personal-info redaction tool.',
   publisher: {
     '@type': 'ProfessionalService',
     '@id': 'https://3kpro.services/#localbusiness',

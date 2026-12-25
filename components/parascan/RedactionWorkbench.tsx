@@ -158,7 +158,7 @@ export default function RedactionWorkbench() {
             className={`ps-tab${tab === 'redact' ? ' active' : ''}`}
             onClick={() => setTab('redact')}
           >
-            01 · Redaction Pre-Flight
+            01 · Redaction Pre-Flight (Hide Personal Info)
           </button>
           <button
             type="button"
@@ -167,7 +167,7 @@ export default function RedactionWorkbench() {
             className={`ps-tab${tab === 'guardrail' ? ' active' : ''}`}
             onClick={() => setTab('guardrail')}
           >
-            02 · Guardrail Tester
+            02 · Guardrail Tester (Safety Boundaries)
           </button>
         </div>
 
