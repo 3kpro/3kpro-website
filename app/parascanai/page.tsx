@@ -1,261 +1,313 @@
-"use client";
+import Link from 'next/link'
+import { ArrowUpRight, Check, Scale } from 'lucide-react'
+import ParascanStyles from '@/components/parascan/ParascanStyles'
+import RedactionWorkbench from '@/components/parascan/RedactionWorkbench'
+import { SITE_CONFIG } from '@/lib/seo/site'
 
-import { motion } from "framer-motion";
-import { Check, Scale, FileText, Brain, Shield, Gavel } from "lucide-react";
-import CatalogStyles from '@/components/marketplace/CatalogStyles';
+const pipelineStages = [
+  {
+    num: '01',
+    title: 'PDF Extraction & Chunking',
+    detail: 'Splits contracts, NDAs, and leases into 512-word overlapping passages.',
+    tag: 'pypdf',
+  },
+  {
+    num: '02',
+    title: 'Embeddings & Vector Search',
+    detail: 'Indexes passages locally with binary quantization for fast clause recall.',
+    tag: 'FAISS',
+  },
+  {
+    num: '03',
+    title: 'Deterministic Guardrail Gate',
+    detail: 'Intercepts legal-advice and lawsuit prompts before invoking the model.',
+    tag: 'Rule Check',
+  },
+  {
+    num: '04',
+    title: 'Cited Multi-Agent Readout',
+    detail: 'Returns structured answers tied directly back to your document text.',
+    tag: 'CrewAI RAG',
+  },
+] as const
+
+const steps = [
+  {
+    num: '01',
+    title: 'Redact & Upload',
+    desc: 'Strip SSNs, account numbers, or client names using the local browser tool below, then upload your PDF to the beta workspace.',
+  },
+  {
+    num: '02',
+    title: 'Match Complexity',
+    desc: 'Choose the analysis tier suited to the document — from standard NDAs and vendor agreements up to dense multi-party filings.',
+  },
+  {
+    num: '03',
+    title: 'Interrogate Clauses',
+    desc: 'Ask direct questions about renewal dates, caps, indemnities, or obligations and review structured findings backed by source text.',
+  },
+] as const
 
 const tiers = [
   {
-    id: "scan",
-    label: "Option A",
-    name: "SCAN",
-    subtitle: "General Analysis",
-    model: "Gemini 2.0 Flash",
-    description: "Standard documents with clear language. Fast, accurate, affordable.",
-    examples: ["Employment letters", "Simple NDAs", "Standard lease agreements", "Basic vendor contracts"],
-    badge: "GENERAL",
+    id: 'scan',
+    option: 'Tier A',
+    name: 'SCAN',
+    subtitle: 'Routine Review',
+    model: 'Gemini 2.0 Flash',
+    badge: 'Fast',
     accent: false,
+    description: 'Clean, straightforward agreements where you need quick clause lookups and plain-English summaries.',
+    examples: ['Standard NDAs', 'Employment letters', 'Simple leases', 'Basic vendor terms'],
   },
   {
-    id: "pro",
-    label: "Option B",
-    name: "PRO",
-    subtitle: "Reasoning Power",
-    model: "GPT-4o Mini",
-    description: "Multi-party agreements and documents with conditional or nested clauses.",
-    examples: ["Partnership agreements", "Licensing deals", "Multi-party contracts", "Settlement terms"],
-    badge: "ENHANCED",
+    id: 'pro',
+    option: 'Tier B',
+    name: 'PRO',
+    subtitle: 'Multi-Clause Logic',
+    model: 'GPT-4o Mini',
+    badge: 'Balanced',
     accent: false,
+    description: 'Multi-party agreements with nested cross-references, renewal triggers, and conditional obligations.',
+    examples: ['Partnership agreements', 'Licensing terms', 'Service MSAs', 'Settlement drafts'],
   },
   {
-    id: "premium",
-    label: "Option C",
-    name: "PREMIUM",
-    subtitle: "Complex Documents",
-    model: "Claude Sonnet",
-    description: "Dense regulatory, multi-jurisdiction, or technically complex filings.",
-    examples: ["Securities filings", "Healthcare compliance", "IP licensing", "Cross-border agreements"],
-    badge: "ADVANCED",
+    id: 'premium',
+    option: 'Tier C',
+    name: 'PREMIUM',
+    subtitle: 'Complex Filings',
+    model: 'Claude Sonnet',
+    badge: 'Deep',
     accent: true,
+    description: 'Longer regulatory, compliance, or intellectual-property documents demanding structured cross-checking.',
+    examples: ['Compliance policies', 'IP licensing', 'Multi-jurisdiction docs', 'Dense exhibits'],
   },
   {
-    id: "counsel",
-    label: "Option D",
-    name: "COUNSEL",
-    subtitle: "High-Stakes Analysis",
-    model: "Claude Opus",
-    description: "Critical litigation, precedent analysis, or documents where accuracy is paramount.",
-    examples: ["Court briefs", "Appellate arguments", "M&A due diligence", "High-profile case review"],
-    badge: "MAXIMUM",
+    id: 'counsel',
+    option: 'Tier D',
+    name: 'COUNSEL',
+    subtitle: 'Heavyweight Context',
+    model: 'Claude Opus',
+    badge: 'Planned',
     accent: false,
+    description: 'High-context review lane reserved for briefs, due-diligence bundles, and post-beta enterprise workspaces.',
+    examples: ['Court briefs', 'Appellate filings', 'M&A diligence', 'Large exhibits'],
   },
-];
+] as const
 
 export default function ParascanPage() {
-  const appUrl = process.env.NEXT_PUBLIC_PARASCAN_URL || "#";
+  const appUrl =
+    process.env.NEXT_PUBLIC_PARASCAN_URL ||
+    'https://paralegal-agent-crew-wfa2zvspyahhgd4hpyer8r.streamlit.app'
 
   return (
-    <div className="catalog-pages">
-      <CatalogStyles />
-      <main className="catalog-detail">
+    <main className="ps-page">
+      <ParascanStyles />
 
-      {/* Beta Banner */}
-      <div className="catalog-beta-banner text-center px-4 py-3">
-        <p className="text-[10px] font-bold uppercase tracking-[0.3em]">
-          ⚖ Open Beta — Free During Beta Period &nbsp;•&nbsp; Limited Time &nbsp;•&nbsp;
-          <a href="mailto:james@3kpro.services" className="underline underline-offset-2 hover:opacity-70 transition-opacity ml-1">
-            Share Feedback
+      {/* Open Beta Banner */}
+      <div className="standalone-banner">
+        <div className="standalone-banner-inner">
+          <div>
+            <span className="tag">Open Beta</span>
+            <span>
+              Free during testing — use redacted or sample documents while ParaScan is in public beta.
+            </span>
+          </div>
+          <a href={`${SITE_CONFIG.emailHref}?subject=ParaScan.AI%20Beta%20Feedback`}>
+            Send Beta Feedback →
           </a>
-        </p>
+        </div>
       </div>
 
       {/* Hero */}
-      <section className="relative min-h-screen pt-52 pb-32 flex flex-col items-center justify-center">
-        <div className="max-w-7xl mx-auto px-6 relative z-10 text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-3 px-3 py-1 border border-[var(--line)] mb-12 text-[10px] uppercase tracking-[0.3em] font-bold"
-          >
-            <Scale className="w-3 h-3" /> AI Legal Document Analysis // Beta
-          </motion.div>
+      <header className="ps-hero">
+        <div>
+          <div className="ps-eyebrow">
+            <span className="dot" aria-hidden="true" />
+            <Scale size={13} aria-hidden="true" />
+            <span>ParaScan.AI // Legal Document Analysis</span>
+          </div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.6 }}
-            className="text-7xl md:text-[10rem] font-bold tracking-tighter leading-[0.9] uppercase mb-12"
-          >
-            PARA<br />
-            <span className="opacity-60">SCAN.</span>
-          </motion.h1>
+          <h1 className="ps-title">
+            Read Dense Contracts. <span className="amb">Flag Risk Fast.</span>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            className="font-medium text-lg md:text-xl text-[var(--dim)] max-w-2xl mx-auto mb-16 uppercase tracking-widest leading-relaxed"
-          >
-            Upload any legal document. Select your analysis tier. Get an AI-powered opinion in seconds.
-          </motion.p>
+          <p className="ps-lead">
+            A focused AI document analysis tool from 3K Pro Services. Upload a PDF, ask targeted questions about clauses and obligations, and review structured findings gated by deterministic legal-advice guardrails.
+          </p>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.25, duration: 0.6 }}
-            className="font-bold text-sm text-[var(--dim)] max-w-xl mx-auto mb-16 uppercase tracking-widest leading-relaxed italic"
-          >
-            "What your attorney charges $400/hr to read — analyzed in 60 seconds."
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            className="flex flex-col md:flex-row gap-6 justify-center"
-          >
+          <div className="ps-ctas">
             <a
               href={appUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn"
             >
-              Launch Parascan Beta
+              Launch ParaScan Beta <ArrowUpRight size={15} aria-hidden="true" />
             </a>
-            <div className="flex items-center justify-center gap-8 px-8 text-[10px] font-bold uppercase tracking-widest opacity-40">
-              <span className="flex items-center gap-2"><Check className="w-3 h-3" /> No Account Required</span>
-              <span className="flex items-center gap-2"><Check className="w-3 h-3" /> PDF Upload</span>
-            </div>
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5, duration: 0.6 }}
-            className="text-[9px] font-bold uppercase tracking-[0.2em] text-[var(--dim)] max-w-lg mx-auto leading-loose mt-4"
-          >
-            Beta notice &mdash; This environment is not end-to-end encrypted. We recommend redacting sensitive client information, using sample documents, or substituting mock data during the beta period.
-          </motion.p>
-        </div>
-      </section>
-
-      {/* How It Works */}
-      <section className="py-32 border-t border-[var(--line)] bg-[var(--panel)]">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="mb-24">
-            <div className="inline-flex items-center px-3 py-1 border border-[var(--line)] mb-8">
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em]">Process</span>
-            </div>
-            <h2 className="text-5xl md:text-7xl font-bold tracking-tighter uppercase mb-8">THREE<br/>STEPS.</h2>
+            <a href="#preflight" className="btn ghost">
+              Try Redaction Pre-Flight ↓
+            </a>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-px bg-[var(--panel2)] border border-[var(--line)] overflow-hidden">
-            {[
-              { step: "01", title: "Upload PDF", desc: "Drop any legal document — contract, brief, statute, NDA. Up to 200MB." },
-              { step: "02", title: "Select Tier", desc: "Match your analysis depth to document complexity. Four tiers from General to Counsel." },
-              { step: "03", title: "Interrogate", desc: "Ask anything. Get AI-powered answers with citations from your document." },
-            ].map((item) => (
-              <div key={item.step} className="bg-[var(--panel)] p-12 md:p-16 group hover:bg-[var(--panel2)] hover:text-[var(--ink)] transition-all duration-500">
-                <div className="text-5xl font-bold opacity-10 mb-8 tracking-tighter">{item.step}</div>
-                <h3 className="text-xl font-bold uppercase tracking-tighter mb-4">{item.title}</h3>
-                <p className="text-xs opacity-60 font-bold uppercase tracking-widest leading-relaxed">{item.desc}</p>
+          <div className="ps-trust" aria-label="Beta highlights">
+            <span><Check size={13} aria-hidden="true" /> Free during beta</span>
+            <span><Check size={13} aria-hidden="true" /> PDF upload workflow</span>
+            <span><Check size={13} aria-hidden="true" /> Pre-LLM guardrails</span>
+          </div>
+
+          <div className="ps-notice">
+            <strong>Beta privacy posture:</strong> The hosted beta is not end-to-end encrypted. Use the local browser redaction tool below — or mock documents — before uploading any client text.
+          </div>
+        </div>
+
+        <aside className="ps-console" aria-label="ParaScan analysis pipeline overview">
+          <div className="ps-console-bar">
+            <span>Pipeline // Architecture</span>
+            <span className="live">Beta</span>
+          </div>
+          <div className="ps-pipe">
+            {pipelineStages.map((stage) => (
+              <div className="ps-pipe-step" key={stage.num}>
+                <span className="ps-pipe-num">{stage.num}</span>
+                <div>
+                  <strong>{stage.title}</strong>
+                  <span>{stage.detail}</span>
+                </div>
+                <span className="ps-pipe-tag">{stage.tag}</span>
+              </div>
+            ))}
+          </div>
+          <div className="ps-console-foot">
+            <span>Not legal advice</span>
+            <span>A 3K Pro Services Lab Tool</span>
+          </div>
+        </aside>
+      </header>
+
+      {/* 01 / How It Works */}
+      <section style={{ background: 'var(--panel)', borderTop: '1px solid var(--line)' }}>
+        <div className="wrap">
+          <div className="sec-head">
+            <span className="tagchip">01 / Workflow</span>
+            <h2 className="h2">
+              Three Clean Steps <span className="out">from PDF to Answers</span>
+            </h2>
+          </div>
+
+          <div className="ps-steps">
+            {steps.map((step) => (
+              <div className="ps-step" key={step.num}>
+                <span className="ps-step-num">{step.num}</span>
+                <h3>{step.title}</h3>
+                <p>{step.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Tiers */}
-      <section className="py-32 border-t border-[var(--line)]">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-24">
-            <div className="inline-flex items-center px-3 py-1 border border-[var(--line)] mb-8">
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em]">Analysis Tiers</span>
-            </div>
-            <h2 className="text-5xl md:text-7xl font-bold tracking-tighter uppercase mb-8">MATCH THE<br/><span className="opacity-60">WEIGHT.</span></h2>
-            <p className="text-[var(--dim)] text-xs font-bold uppercase tracking-[0.3em] max-w-xl mx-auto">
-              Select the tier that matches your document's complexity and the stakes involved.
-            </p>
+      {/* 02 / Interactive Pre-Flight Feature */}
+      <section id="preflight" style={{ borderTop: '1px solid var(--line)' }}>
+        <div className="wrap">
+          <div className="sec-head">
+            <span className="tagchip">02 / Interactive Pre-Flight</span>
+            <h2 className="h2">
+              Redact &amp; Test Guardrails <span className="out">Locally First</span>
+            </h2>
+          </div>
+          <p className="lede" style={{ marginTop: -24, marginBottom: 32 }}>
+            Before uploading a document to the beta, scan pasted text right in your browser for SSNs, EINs, emails, phone numbers, dollar figures, and account numbers — or test how ParaScan&apos;s deterministic pre-LLM guardrail intercepts legal-advice requests.
+          </p>
+
+          <RedactionWorkbench />
+        </div>
+      </section>
+
+      {/* 03 / Complexity Tiers */}
+      <section style={{ background: 'var(--panel)', borderTop: '1px solid var(--line)' }}>
+        <div className="wrap">
+          <div className="sec-head">
+            <span className="tagchip">03 / Analysis Tiers</span>
+            <h2 className="h2">
+              Roadmap Complexity <span className="out">Matching Guide</span>
+            </h2>
           </div>
 
-          <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-px bg-[var(--panel2)] border border-[var(--line)] overflow-hidden">
+          <div className="ps-tiers">
             {tiers.map((tier) => (
-              <div
-                key={tier.id}
-                className={`p-10 flex flex-col relative group transition-all duration-500 ${
-                  tier.accent
-                    ? "bg-[var(--panel2)] text-[var(--ink)]"
-                    : "bg-[var(--panel)] text-[var(--ink)] hover:bg-[var(--panel2)] hover:text-[var(--ink)]"
-                }`}
-              >
-                {tier.accent && (
-                  <div className="absolute top-0 left-0 w-full h-1 bg-[var(--panel)] opacity-60" />
-                )}
-                <div className="mb-8">
-                  <div className={`text-[9px] font-bold uppercase tracking-[0.3em] mb-3 ${tier.accent ? "opacity-50" : "opacity-40"}`}>
-                    {tier.label}
-                  </div>
-                  <div className={`inline-flex px-2 py-0.5 text-[9px] font-bold uppercase tracking-widest mb-4 border ${
-                    tier.accent ? "border-[var(--line)] text-[var(--ink)]" : "border-[var(--line)] text-[var(--ink)] group-hover:border-[var(--line)] group-hover:text-[var(--ink)]"
-                  }`}>
-                    {tier.badge}
-                  </div>
-                  <h3 className="text-3xl font-bold uppercase tracking-tighter mb-1">{tier.name}</h3>
-                  <p className={`text-[10px] font-bold uppercase tracking-widest mb-6 ${tier.accent ? "opacity-50" : "opacity-40"}`}>
-                    {tier.subtitle}
-                  </p>
-                  <div className={`text-[9px] font-bold uppercase tracking-widest px-2 py-1 border inline-flex mb-6 ${
-                    tier.accent ? "border-[var(--line)] text-[var(--dim)]" : "border-[var(--line)] text-[var(--dim)] group-hover:border-[var(--line)] group-hover:text-[var(--dim)]"
-                  }`}>
-                    {tier.model}
-                  </div>
-                  <p className={`text-xs leading-relaxed font-medium mb-8 ${tier.accent ? "opacity-70" : "opacity-60"}`}>
-                    {tier.description}
-                  </p>
+              <div key={tier.id} className={`ps-tier${tier.accent ? ' feat' : ''}`}>
+                <div className="ps-tier-top">
+                  <span className="ps-tier-opt">{tier.option}</span>
+                  <span className="ps-tier-badge">{tier.badge}</span>
                 </div>
-                <div className="mt-auto space-y-3">
-                  {tier.examples.map((ex, i) => (
-                    <div key={i} className={`flex gap-3 items-center text-[10px] font-bold uppercase tracking-widest ${tier.accent ? "opacity-60" : "opacity-50"}`}>
-                      <div className={`w-1 h-1 ${tier.accent ? "bg-[var(--panel)]" : "bg-[var(--panel2)] group-hover:bg-[var(--panel)]"}`} />
-                      {ex}
-                    </div>
+                <h3>{tier.name}</h3>
+                <div className="ps-tier-sub">{tier.subtitle}</div>
+                <div className="ps-tier-model">{tier.model}</div>
+                <p>{tier.description}</p>
+                <ul>
+                  {tier.examples.map((ex) => (
+                    <li key={ex}>{ex}</li>
                   ))}
-                </div>
+                </ul>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Beta CTA */}
-      <section className="py-32 border-t border-[var(--line)] bg-[var(--panel)]">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <div className="inline-flex items-center px-3 py-1 border border-[var(--line)] mb-12 text-[10px] uppercase tracking-[0.3em] font-bold">
-            ⚖ Open Beta — Free For a Limited Time
+      {/* 04 / Compliance & Final CTA */}
+      <section style={{ borderTop: '1px solid var(--line)' }}>
+        <div className="wrap">
+          <div className="ps-notes">
+            <div className="ps-note">
+              <h3>Not Legal Counsel</h3>
+              <p>
+                ParaScan summarizes and locates text inside uploaded files. It is not a law firm and does not give legal opinions, represent parties, or file documents.
+              </p>
+            </div>
+            <div className="ps-note">
+              <h3>Human Review Required</h3>
+              <p>
+                Always verify critical deadlines, indemnities, and statutory citations directly against the original agreement or a licensed Oklahoma/U.S. attorney.
+              </p>
+            </div>
+            <div className="ps-note">
+              <h3>Private Deployment Option</h3>
+              <p>
+                Need document analysis hosted inside your own firm&apos;s cloud or Compliance AI Workspace? Request a private architecture assessment below.
+              </p>
+            </div>
           </div>
-          <h2 className="text-5xl md:text-8xl font-bold tracking-tighter uppercase mb-10">
-            READ IT.<br/><span className="opacity-60">KNOW IT.</span>
-          </h2>
-          <p className="text-[var(--dim)] text-xs font-bold uppercase tracking-[0.3em] max-w-xl mx-auto mb-6 leading-loose">
-            Parascan is in open beta and free to use during this period. No account. No payment. Upload your document and interrogate it.
-          </p>
-          <p className="text-[var(--dim)] text-[10px] font-bold uppercase tracking-[0.25em] max-w-xl mx-auto mb-16 leading-loose">
-            Pricing will be introduced when beta ends. Help shape the product —{" "}
-            <a href="mailto:james@3kpro.services" className="underline underline-offset-2 hover:text-[var(--ink)] transition-colors">send us your feedback</a>.
-          </p>
-          <a
-            href={appUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn"
-          >
-            Launch Parascan — It&apos;s Free
-          </a>
+
+          <div className="ps-cta-box">
+            <span className="tagchip">04 / Launch Beta</span>
+            <h2>
+              Test ParaScan.AI <span className="amb">Free During Beta</span>
+            </h2>
+            <p>
+              Try the live hosted workspace with sample or redacted documents, then share what worked or what broke directly with James. Pricing will be introduced after the open beta concludes.
+            </p>
+            <div className="ps-cta-actions">
+              <a
+                href={appUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn"
+              >
+                Launch ParaScan Beta <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+              <Link href="/marketplace" className="btn ghost">
+                ← Back to Marketplace
+              </Link>
+              <Link href="/services/ai-workspace-implementation" className="btn ghost">
+                Private Firm Workspace
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
-
-      </main>
-    </div>
-  );
+    </main>
+  )
 }

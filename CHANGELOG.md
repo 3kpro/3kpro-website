@@ -1,5 +1,20 @@
-## 2026-12-24 - 3kpro.services SEO & Local SMB Business Posture Remediation (`chore/seo-posture-remediation-2026-12`)
+## 2026-12-25 - ParaScan.AI landing page modernization & local pre-flight workbench
 
+- Rebuilt `/parascanai` (`app/parascanai/page.tsx`, `app/parascanai/layout.tsx`, `components/parascan/ParascanStyles.tsx`) to match the `3K Pro Services` OPERATOR design system: split hero with architecture pipeline overview (`pypdf` → `FAISS` → `Rule Check` → `CrewAI RAG`), clean 3-step workflow, readable 4-tier complexity guide (`SCAN`, `PRO`, `PREMIUM`, `COUNSEL`), honest compliance/beta limitations strip, and full Open Graph/Twitter/`SoftwareApplication` JSON-LD metadata.
+- Added interactive client-side **Redaction Pre-Flight & Guardrail Tester** (`components/parascan/RedactionWorkbench.tsx`) running 100% locally in the browser: scans pasted text for SSNs, EINs, emails, phone numbers, dollar amounts, and 16-digit card/account numbers with one-click auto-redaction & clipboard copy, plus a live tester mirroring the deterministic pre-LLM intercepts in `paralegal-agent-crew/app.py`.
+- Removed unused legacy light-mode `app/parascanai/ParascanNavigation.tsx` and dropped the unsupported `$400/hr` claim.
+- Verified `npm run lint` (`0` errors), `npm run build` (`82/82` static pages), and `15/15` HTML/JSON-LD/Chromium desktop+mobile interactive QA checks.
+
+## 2026-12-24 - 3kpro.services SEO, Local SMB Posture & Unified Marketplace Production Release (`dd2aa93a`)
+
+- **Production Release:** James approved exact Vercel preview `https://3kpro-website-65zob3q01-3kpros-projects.vercel.app` (tree `4eeddbbb7ff8c1b335ec20586619c8f6febf2067`). Promoted via `INFRA/website_review_release.sh` after GitHub CI and staged production checks passed.
+  - Branch: `client/seo-posture-remediation-20261224-225813` (fast-forwarded onto `origin/main`)
+  - Commit: `dd2aa93a617ef322abe89a92522c234b419ed998`
+  - Live Deployment: `dpl_3toGvBQrxZtoQntroYT5FhnEtx2E` (`https://3kpro-website-2llrmiq0k-3kpros-projects.vercel.app`)
+  - Rollback URL: `https://3kpro-website-dfu4qkfju-3kpros-projects.vercel.app`
+- **Follow-up Scope Included in `dd2aa93a` (after initial `c06e84a` audit):**
+  - Replaced `"Not available"` / `"Not available for use or purchase"` pre-release labels with `"In Dev"` / `"Currently In Development"` across `components/marketplace/ProductCard.tsx`, `app/marketplace/[slug]/page.tsx`, `lib/data/marketplace.ts`, and `app/factory/page.tsx`.
+  - Merged Software Factory Catalog into a single unified `/marketplace` catalog (`components/marketplace/MarketplaceCatalog.tsx`, `components/marketplace/CatalogStyles.tsx`) with `Live & Open Beta` tools on top, `In Development` R&D builds below, and Stage/Category filters; `308`-redirected `/factory` → `/marketplace`, removed `/factory` from `app/sitemap.ts` and `components/Footer.tsx`, and set `noindex` on `/factory/incubator`.
 - **Global Navigation, Brand & NAP Unification (P0):**
   - Added canonical brand/NAP configuration in `lib/seo/site.ts` (`3K Pro Services`, `https://3kpro.services`, `(918) 816-8832` / `tel:+19188168832`, `james@3kpro.services`, `Tulsa, Broken Arrow, Bixby, Jenks, Owasso, OK (Remote Capable)`, strict Service Area Business posture with zero residential street/postal/geo coordinates published).
   - Created unified `<Header />` (`components/Header.tsx`), `<Footer />` (`components/Footer.tsx`), `<SiteShell />` (`components/SiteShell.tsx`), and `<AssessmentButton />` (`components/AssessmentButton.tsx`) mounted in `app/layout.tsx`, with route-shell isolation (`lib/seo/routes.ts`) so standalone apps (`/admin`, `/sitepreview/[slug]`, `/cloud-ledger`, `/tv`, `/preview`, `/design-lab`, `/factory/incubator`) preserve their dedicated shells.

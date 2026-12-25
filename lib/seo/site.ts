@@ -18,8 +18,13 @@ export const SITE_CONFIG = {
    */
   sameAsRaw: [
     'https://github.com/3kpro',
+    'https://www.yelp.com/biz/3kpro-broken-arrow',
+    // Personal profile captured 2026-12-25: https://www.linkedin.com/in/3kpro-43a1993a5/
+    // Replace placeholder below once a dedicated /company/ page is created.
     '[OWNER_INPUT_REQUIRED: LinkedIn Company Page URL]',
     '[OWNER_INPUT_REQUIRED: Google Business Profile Share URL]',
+    '[OWNER_INPUT_REQUIRED: Clutch Profile URL]',
+    '[OWNER_INPUT_REQUIRED: BBB Profile URL]',
   ] as const,
 } as const
 
