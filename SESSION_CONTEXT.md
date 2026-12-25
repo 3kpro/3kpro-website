@@ -1,3 +1,30 @@
+## 2026-12-24 — 3kpro.services SEO & Business Posture Remediation (`chore/seo-posture-remediation-2026-12`)
+
+- **Branch & Worktree:** `chore/seo-posture-remediation-2026-12` at `C:\DEV\_3KPRO-WEBSITE-worktrees\seo-posture-remediation-2026-12` (branched cleanly from `origin/main` `592455ec4734b8bcd3196063b2011f691442ef76`; shared canonical checkout `C:\DEV\_3KPRO-WEBSITE` left untouched).
+- **Accountability & Release Status:** `3K-CONSULTING` (`KITT` accountable; James retains approval authority). Committed locally on `chore/seo-posture-remediation-2026-12` and verified end-to-end; **not pushed to `main` or deployed to production** pending James's review and explicit release approval per `SILO_CHARTER.md` and `Website_Review_To_Production.md`.
+- **Diff Summary:**
+  - Unified `<Header />`, `<Footer />`, slide-over Assessment Drawer, and canonical `3K Pro Services` NAP (`(918) 816-8832`, `james@3kpro.services`, `Tulsa, Broken Arrow, Bixby, Jenks, Owasso, OK (Remote Capable)`, Service Area Business posture with zero residential address/geo pin) across all company routes via `app/layout.tsx`.
+  - Refactored `app/page.tsx` to a Next.js Server Component with sequential `00`–`04` sections (`04 / Contact` directly above `<Footer />`), exact target `<title>`, meta description, and `<h1>`, plain-English SEO `<h2>`/`<h3>` headings, and the structured *The Last Stop Shop* **Problem → Build → Outcome** card.
+  - Added `app/robots.ts` (removed conflicting `public/robots.txt`), updated `app/sitemap.ts` and `public/llms.txt`, injected verified `ProfessionalService`, `Service`, `BreadcrumbList`, and `FAQPage` JSON-LD via `<JsonLd />`, and deleted dead unused Xelora template files.
+  - Decoupled `/marketplace` from the SMB top-nav/homepage funnel into `<Footer />` (`Labs / Tools`) with a standalone software banner, shipped `/tulsa-web-design`, `/broken-arrow-web-design`, and `/tulsa-ai-automation` (linked within 1 click of `/`), and `308`-redirected `/services/website-design-broken-arrow` to `/broken-arrow-web-design`.
+- **Verification Evidence:**
+  - `npm run lint` (`tsc --noEmit`): exit `0`
+  - `npm run build` (Next.js 16.4.6 Turbopack): exit `0` (`82/82` static pages)
+  - `ops/verify-publish.ps1 -Route /tulsa-web-design -SkipInstall -SkipLive`: `PASS`
+  - Automated live production server audit: `709/709` HTTP, HTML, canonical, JSON-LD, `/robots.txt`, `/sitemap.xml`, and internal-link checks passed (`0` broken links, `0` leaked placeholders, `0` Xelora/residential-address leaks).
+  - Headless Chromium visual & interactive QA across `1440×900`, `390×844`, and `390×660`: `38/38` checks passed (`overflowX: 0`, `0` runtime exceptions, mobile menu + Assessment Drawer verified).
+- **Remaining `[OWNER_INPUT_REQUIRED]` Slots (suppressed from public DOM/JSON-LD until populated):**
+  1. `lib/seo/site.ts` (`SITE_CONFIG.sameAsRaw`):
+     - `[OWNER_INPUT_REQUIRED: LinkedIn Company Page URL]`
+     - `[OWNER_INPUT_REQUIRED: Google Business Profile Share URL]`
+  2. `lib/data/proof.ts` (`LAST_STOP_SHOP_PROOF`):
+     - `[OWNER_INPUT_REQUIRED: 1-2 sentence quote from Randall, The Last Stop Shop]`
+     - `[OWNER_INPUT_REQUIRED: Verified before/after metric, e.g., PageSpeed score or monthly call/form inquiries]`
+  3. `lib/data/proof.ts` (`TRADES_HOME_SERVICES_PREVIEW`, `enabled: false`):
+     - `[OWNER_INPUT_REQUIRED: Demo URL / screenshot]` (flip `enabled: true` when public roofing/trades demo URL is approved)
+- **Owner-Only Off-Site Action Items (Not Automated):**
+  - Update Google Business Profile website URL to `https://3kpro.services/`, hide residential street address (SAB mode: Tulsa, Broken Arrow, Bixby, Jenks, Owasso), align 750-char description & GBP Services, request first 5 Google reviews, create matching NAP citations (LinkedIn, Yelp, Bing Places, Clutch, BBB), and submit `https://3kpro.services/sitemap.xml` in Google Search Console post-deploy.
+
 ## 2026-11-08 - KITT final delivery acceptance
 
 SAGE repaired demonstrated KITT workflow/access/source/browser gaps. Default and

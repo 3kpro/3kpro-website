@@ -1,8 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import SiteNav from '@/components/SiteNav'
-import SiteFooter from '@/components/SiteFooter'
 import CatalogStyles from '@/components/marketplace/CatalogStyles'
 import { marketplaceItems } from '@/lib/data/marketplace'
 import {
@@ -32,10 +30,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     }
   }
 
+  const isPreRelease = product.status === 'In Development' || product.status === 'Coming Soon'
+
   return {
-    title: `${product.name} | Marketplace | 3KPRO`,
+    title: `${product.name} | Labs & Tools | 3K Pro Services`,
     alternates: { canonical: `https://3kpro.services/marketplace/${product.slug}` },
     description: product.description,
+    ...(isPreRelease
+      ? {
+          robots: {
+            index: false,
+            follow: true,
+          },
+        }
+      : {}),
     openGraph: {
       title: `${product.name} - ${product.tagline}`,
       description: product.description,
@@ -51,7 +59,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${product.name} | 3KPRO`,
+      title: `${product.name} | 3K Pro Services`,
       description: product.description,
       images: [product.image || '/og-image.png'],
     },
@@ -77,9 +85,17 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const isFreeBeta = product.status === 'Beta' && product.price === 0
 
   return (
-    <div id="top" className="op catalog-pages">
+    <div className="catalog-pages">
       <CatalogStyles />
-      <SiteNav active="marketplace" />
+      <div className="standalone-banner">
+        <div className="standalone-banner-inner">
+          <div>
+            <span className="tag">Labs / Tools Catalog</span>
+            <span>Standalone software product from 3K Pro Services.</span>
+          </div>
+          <Link href="/marketplace">← Back to Tools Catalog</Link>
+        </div>
+      </div>
 
       <main className="catalog-detail">
         {/* Product Hero - Structural Layout */}
@@ -119,7 +135,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
                 {isPreRelease && (
                   <p className="border border-[var(--line)] p-5 text-sm leading-relaxed">
-                    This product is {product.status.toLowerCase()}. The features below are planned and are not available for use or purchase.
+                    This product is currently in development. The features below reflect the planned roadmap.
                   </p>
                 )}
                 {isFreeBeta && (
@@ -185,7 +201,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                           {isPreRelease ? product.status.toUpperCase() : product.price === 0 ? 'FREE' : `$${product.price}`}
                         </div>
                         <div className="text-[10px] font-bold uppercase tracking-widest opacity-40 mb-12">
-                          {isPreRelease ? 'Not available for use or purchase' : isFreeBeta ? 'Free during beta. Pricing coming later.' : product.price === 0 ? 'Public Utility Access' : 'Single Structural Asset'}
+                          {isPreRelease ? 'Currently In Development' : isFreeBeta ? 'Free during beta. Pricing coming later.' : product.price === 0 ? 'Public Utility Access' : 'Single Structural Asset'}
                         </div>
 
                         {!isPreRelease && <div className="border-t border-[var(--line)] pt-10 text-left space-y-5">
@@ -212,8 +228,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
         {isFairMerge && <FairMergeDeepDive />}
       </main>
-
-      <SiteFooter />
     </div>
   )
 }

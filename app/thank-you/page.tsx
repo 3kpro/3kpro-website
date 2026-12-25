@@ -98,10 +98,10 @@ export default function ThankYouPage() {
               Back to Home
             </Link>
             <Link
-              href="/marketplace"
+              href="/#services"
               className="px-6 py-3 bg-white/10 backdrop-blur-md border border-white/20 text-white rounded-lg font-semibold hover:bg-white/20 transition-colors"
             >
-              Explore Marketplace
+              Explore Services
             </Link>
           </motion.div>
 
@@ -114,7 +114,7 @@ export default function ThankYouPage() {
           >
             Need immediate assistance? Call{' '}
             <a href="tel:+19188168832" className="text-white/80 hover:text-white underline">
-              918-816-8832
+              (918) 816-8832
             </a>
             {' '}or email{' '}
             <a href="mailto:james@3kpro.services" className="text-white/80 hover:text-white underline">

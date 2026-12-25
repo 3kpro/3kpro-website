@@ -4,20 +4,34 @@ import Link from 'next/link'
 import type { MarketplaceExternalListing, MarketplaceItem } from '@/lib/data/marketplace'
 
 export default function ProductCard({ item }: { item: MarketplaceItem | MarketplaceExternalListing }) {
+  const isExternal = 'url' in item
   const product = 'slug' in item ? item : undefined
-  const href = 'url' in item ? item.url : `/marketplace/${item.slug}`
+  const href = isExternal ? item.url : `/marketplace/${item.slug}`
   const isPreRelease = product?.status === 'In Development' || product?.status === 'Coming Soon'
   const isFreeBeta = product?.status === 'Beta' && product.price === 0
-  const action = 'action' in item ? item.action :
-    isPreRelease ? 'View plans' : isFreeBeta ? 'Explore beta' : 'View product'
-  const priceLabel = isPreRelease ? 'Not available' : isFreeBeta ? 'FREE DURING BETA' :
-    product?.status === 'Available' ? `$${product.price}` : undefined
+  const badgeText = isPreRelease ? 'In Development' : item.status
+  const action = isExternal
+    ? item.action
+    : isPreRelease
+      ? 'View roadmap'
+      : isFreeBeta
+        ? 'Explore beta'
+        : 'View product'
+  const priceLabel = isPreRelease
+    ? 'In Dev'
+    : isFreeBeta
+      ? 'FREE DURING BETA'
+      : product?.status === 'Available'
+        ? `$${product.price}`
+        : product?.status === 'Beta'
+          ? `$${product.price}`
+          : undefined
 
-  return (
-    <Link href={href} className="prod">
+  const cardInner = (
+    <>
       <div className="scr">
-        <b>{item.name.substring(0, 1)}</b>
-        <span className="badge">{item.status}</span>
+        <b>{item.name.substring(0, 1).toUpperCase()}</b>
+        <span className="badge">{badgeText}</span>
       </div>
       <div className="body">
         <h3>{item.name}</h3>
@@ -35,6 +49,20 @@ export default function ProductCard({ item }: { item: MarketplaceItem | Marketpl
           <span className="go">{action} →</span>
         </div>
       </div>
+    </>
+  )
+
+  if (isExternal) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className="prod">
+        {cardInner}
+      </a>
+    )
+  }
+
+  return (
+    <Link href={href} className="prod">
+      {cardInner}
     </Link>
   )
 }

@@ -1,52 +1,37 @@
 import type { Metadata } from 'next'
-import { marketplaceExternalListings, marketplaceItems } from '@/lib/data/marketplace'
-import ProductCard from '@/components/marketplace/ProductCard'
-import SiteNav from '@/components/SiteNav'
-import SiteFooter from '@/components/SiteFooter'
+import Link from 'next/link'
+import MarketplaceCatalog from '@/components/marketplace/MarketplaceCatalog'
 
 export const metadata: Metadata = {
-  alternates: { canonical: "https://3kpro.services/marketplace" },
-  title: 'Marketplace | 3KPRO',
-  description: 'Explore software from 3KPRO for Azure cost audits, code review, and AI agent governance.',
+  alternates: { canonical: 'https://3kpro.services/marketplace' },
+  title: 'Software Marketplace & Labs Catalog | 3K Pro Services',
+  description:
+    'Explore standalone software, Azure cloud waste audits, code review tools, AI agent governance utilities, and R&D builds from 3K Pro Services.',
+  openGraph: {
+    title: 'Software Marketplace & Labs Catalog | 3K Pro Services',
+    description:
+      'Standalone software, open betas, and engineering utilities built by 3K Pro Services.',
+    url: 'https://3kpro.services/marketplace',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: '3K Pro Services Software Marketplace' }],
+  },
 }
 
 export default function MarketplacePage() {
-  const items = marketplaceItems.filter(
-    (item) => item.slug === 'fairmerge' || item.slug === 'cloud-ledger'
-  )
-
   return (
-    <div className="op">
-      <SiteNav active="marketplace" />
-
-      <main>
-        {/* Marketplace header */}
-        <header className="pghead">
-          <h1>
-            3KPRO <span className="amb">software</span><br />
-            <span className="out">&amp; tools.</span>
-          </h1>
-          <p>
-            Tools for reviewing code, auditing Azure costs, and governing AI agents.
-          </p>
-        </header>
-
-        {/* Product grid */}
-        <section>
-          <div className="wrap tight">
-            <div className="sec-head">
-              <h2 className="h2">Products and <span className="out">tools.</span></h2>
-            </div>
-            <div className="prod-grid">
-              {[...items, ...marketplaceExternalListings].map((item) => (
-                <ProductCard item={item} key={item.id} />
-              ))}
-            </div>
+    <main>
+      <div className="standalone-banner">
+        <div className="standalone-banner-inner">
+          <div>
+            <span className="tag">Labs / Tools</span>
+            <span>
+              Standalone software and R&amp;D catalog from 3K Pro Services — separate from our local Tulsa SMB website and consulting engagements.
+            </span>
           </div>
-        </section>
-      </main>
+          <Link href="/">Local Tulsa Website &amp; AI Services →</Link>
+        </div>
+      </div>
 
-      <SiteFooter />
-    </div>
+      <MarketplaceCatalog />
+    </main>
   )
 }

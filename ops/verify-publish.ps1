@@ -28,7 +28,10 @@ if ($IsWindows -and (Test-Path "C:\Program Files\nodejs\npm.cmd")) {
 }
 
 Step "Checking git state"
-$status = git status --short --branch
+$prevEap = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
+$status = git -c safe.directory=* status --short --branch 2>&1
+$ErrorActionPreference = $prevEap
 $status | ForEach-Object { Write-Host $_ }
 
 if (-not (Test-Path "package-lock.json")) {
@@ -49,9 +52,13 @@ else {
 
 Step "Running production build"
 $buildLog = Join-Path ([System.IO.Path]::GetTempPath()) ("3kpro-website-build-{0}.log" -f ([System.Guid]::NewGuid().ToString("N")))
+$prevEap = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
 & $npm run build 2>&1 | Tee-Object -FilePath $buildLog
+$buildExit = $LASTEXITCODE
+$ErrorActionPreference = $prevEap
 
-if ($LASTEXITCODE -ne 0) {
+if ($buildExit -ne 0) {
   Fail "npm run build failed. Build log: $buildLog"
 }
 

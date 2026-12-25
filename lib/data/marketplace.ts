@@ -462,7 +462,7 @@ export const marketplaceItems: MarketplaceItem[] = [
     slug: 'medchron',
     name: 'medChron',
     tagline: 'Medical Timeline AI',
-    description: 'A medical-record timeline tool in development. Planned features include clinical event extraction and source references. Not available for use or purchase.',
+    description: 'A medical-record timeline tool currently in development. Planned capabilities include clinical event extraction and verbatim source references.',
     features: [
       'Long-context PDF analysis',
       'Clinical event extraction',

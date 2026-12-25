@@ -1,6 +1,10 @@
 import type { Metadata } from 'next'
+
 export const metadata: Metadata = {
-  title: 'Software Factory | 3K Pro Services',
-  alternates: { canonical: 'https://3kpro.services/factory' },
+  title: 'Labs Incubator | 3K Pro Services',
+  robots: { index: false, follow: false },
 }
-export default function Layout({children}: {children: React.ReactNode}) { return <>{children}</> }
+
+export default function FactoryLayout({ children }: { children: React.ReactNode }) {
+  return <>{children}</>
+}

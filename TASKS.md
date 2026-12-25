@@ -33,8 +33,9 @@ NEXT: SEO release; client-owned sender separation; final Randall access/recovery
 # TASKS - 3kpro.services Company Site
 
 ## NOW
-- [ ] **Deploy AI Workspace Implementation offer** — New page and outreach
-      sheet are built and verified locally. Push `main` and deploy only after
+- [ ] **Approve & promote `chore/seo-posture-remediation-2026-12`** — Full SEO & local SMB business posture remediation built and verified (`709/709` SEO/schema assertions + `38/38` Chromium checks). Populate optional `[OWNER_INPUT_REQUIRED]` slots in `lib/seo/site.ts` and `lib/data/proof.ts`, stage preview via `website_review_release.sh`, and promote after James approves the exact review URL.
+- [ ] **Owner-only off-site GBP & GSC posture sync** — Update GBP URL to `https://3kpro.services/`, enable Service Area Business address hiding (Tulsa, Broken Arrow, Bixby, Jenks, Owasso), paste 750-char description & services, request first 5 Google reviews, build core citations, and submit `https://3kpro.services/sitemap.xml` in Search Console after deployment.
+- [ ] **Deploy AI Workspace Implementation offer** — Included and upgraded with `Service` + `FAQPage` + `BreadcrumbList` JSON-LD on `chore/seo-posture-remediation-2026-12`. Push `main` and deploy only after
       James explicitly approves production publication.
 - [ ] **Ship the 2026-06-07 UI redesign** — `npm run build` now passes on
       Windows. Remaining step is production approval, then push `main`, update
@@ -48,13 +49,11 @@ NEXT: SEO release; client-owned sender separation; final Randall access/recovery
 ## BACKLOG
 - [ ] **Admin Sales Cockpit v2** — Add lead capture, demo data reset, and Stripe checkout creation tools to the new protected `/admin` backend
 - [ ] **Quick Pay Go-Live** — Verify Vercel production uses live-mode `STRIPE_SECRET_KEY`, then deploy `/pay` + `/api/quick-pay/checkout`
-- [ ] **SEO Phase 3 — Homepage client→server refactor** — Extract static sections (hero, services grid, stats, pricing) into server components; keep `'use client'` only for modal state. Delegate to OC + DeepSeek.
-- [ ] **SEO — FAQ + BreadcrumbList JSON-LD** — Add structured data to all three service pages
 - [ ] **SEO — Blog content** — First 3 posts targeting Tulsa-area keywords
 - [ ] **Stripe go-live** — Currently test mode only. Swap both keys + recreate Cloud Ledger price IDs in live mode when ready
-- [ ] **GetXelora.com SEO audit** — Next site in queue after 3kpro.services
 
 ## COMPLETED
+- [x] **3kpro.services SEO & Local SMB Business Posture Remediation (`chore/seo-posture-remediation-2026-12`)** — Unified `<Header />`, `<Footer />`, Assessment Drawer, and canonical `3K Pro Services` SAB NAP; refactored `app/page.tsx` to a Server Component with sequential `00`–`04` sections and plain-English headings (completing SEO Phase 3); added `app/robots.ts`, updated `app/sitemap.ts`, and injected `ProfessionalService` + `Service` + `BreadcrumbList` + `FAQPage` JSON-LD; decoupled `/marketplace` into `Labs / Tools`; shipped `/tulsa-web-design`, `/broken-arrow-web-design`, and `/tulsa-ai-automation`; upgraded *The Last Stop Shop* Problem → Build → Outcome proof card; passed `npm run lint`, `npm run build` (`82/82` pages), `ops/verify-publish.ps1`, `709/709` live SEO assertions, and `38/38` Chromium desktop/mobile checks (2026-12-24).
 - [x] **Green Auto Technology "Tomorrow" 3D Scroll Motion & Fly-In Choreography (`dpl_CLUo9Qjcnid4y5LbYJGjwBiGk5MZ`)** — Built and wired the two-tier 3D scroll fly-in & spatial choreography engine (`gat-motion.css` + `gat-motion.js?v=20261108c`) across the Suite Hub and Previews 01–06 (`f452441` / `f25ba14` / `55ad595`), added `140px` viewport-edge hysteresis + `_gatLockUntil` cooldown lock to eliminate boundary scroll flicker, bypassed `proxy.ts` Supabase Edge middleware on `/clients/` static assets, fixed Windows OS `prefers-reduced-motion` auto-kill in Previews 01/05/06, deployed to `https://3kpro.services/clients/GreenAuto`, and verified across 14/14 desktop & mobile viewports via Playwright (2026-11-08).
 - [x] **Green Auto Technology 6-Variation Suite Expansion & Visual QA Release (`preview-05-vortex-3d` & `preview-06-heritage-fleet`)** — Added two new full-content client preview variations (real-time Three.js 3D Vortex Disassembly Cinema + Heavy-Duty Diesel & 1–25 Truck Commercial Fleet Edition), fixed root-relative hub thumbnails and desktop/mobile header & switcher alignment across all 6 variations, deployed to `https://3kpro.services/clients/GreenAuto` (`dpl_5mUAfgKwtN7PkQkrqRiEgR6FM26d`, commit `ada5016`), and verified 14/14 desktop & mobile viewports via Playwright (`visibleBroken: []`, `overflowX: 0`) (2026-11-07).
 - [x] **GreenAuto Precision Lab mobile alignment repair** — exact preview approved, released source `88c181a`, production READY; 60/60 responsive states and six live file parity checks passed; James accepted live result (2026-10-27). Closeout: `docs/operations/GREENAUTO_MOBILE_RELEASE_2026-10-27.md`.

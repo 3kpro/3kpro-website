@@ -32,19 +32,20 @@ NEXT: SEO release; client-owned sender separation; final Randall access/recovery
 
 # SCORECARD - 3KPRO Website
 
-**Status:** Revenue-facing, live in production
-**Evidence date:** 2026-11-08
+**Status:** Revenue-facing, live in production (`chore/seo-posture-remediation-2026-12` verified locally and ready for review/promotion)
+**Evidence date:** 2026-12-24
 
 | KPI | Target | Current | Evidence / Blocker |
 |---|---:|---:|---|
 | Production site | Live | Live | GreenAuto 6-variation suite + Tomorrow 3D scroll motion live at `https://3kpro.services/clients/GreenAuto`; release `dpl_CLUo9Qjcnid4y5LbYJGjwBiGk5MZ` (`55ad595`) READY |
-| Build health | Passing before deploy | Passed 2026-11-08 | Next.js 16.3.0 production build passed (77 static pages + 6-variation GreenAuto client suite) |
+| Build health | Passing before deploy | Passed 2026-12-24 | Next.js 16.4.6 production build passed (`82/82` static pages, `npm run lint` exit `0`, `ops/verify-publish.ps1` passed) |
+| SEO & local SMB posture (`chore/seo-posture-remediation-2026-12`) | Unified nav/NAP, 3 local money pages, valid schema, 0 broken links | Verified 2026-12-24 | `709/709` live route/schema/canonical/sitemap/robots/link checks + `38/38` Chromium desktop/mobile checks passed; awaiting James review/promotion |
 | GreenAuto 6-variation suite | 6 designs + 3D scroll motion + 0 alignment defects | Complete 2026-11-08 | Previews 01–06 + Hub pass 14/14 Playwright desktop (`1440×900`) & mobile (`390×844`) checks (`visibleBroken: []`, `overflowX: 0`) |
 | GreenAuto mobile repair | Accepted / verified | Complete 2026-10-27 | 60/60 responsive states; six live file parity checks; James accepted |
 | Quick-pay/deposit route | Available | Available | `/pay` returned HTTP 200 in prior session |
 | AI Workspace offer | Published after approval | Local only | Page and outreach docs exist, not pushed/deployed |
 | Social posture | Credible profiles | Incomplete | X/YouTube/TikTok cleanup and Instagram/Facebook setup remain |
-| Governance docs | Complete | Updated 2026-11-08 | `CHANGELOG.md`, `SESSION_CONTEXT.md`, `TASKS.md`, and `SCORECARD.md` synced |
+| Governance docs | Complete | Updated 2026-12-24 | `CHANGELOG.md`, `SESSION_CONTEXT.md`, `TASKS.md`, and `SCORECARD.md` synced on `chore/seo-posture-remediation-2026-12` |
 
 ## Current Priority
 

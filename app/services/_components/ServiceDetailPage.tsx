@@ -1,7 +1,14 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import AssessmentButton from '@/components/AssessmentButton'
 import ContactForm from '@/components/ContactForm'
-import OperatorStyles from '@/components/operator/OperatorStyles'
+import JsonLd from '@/components/seo/JsonLd'
+import {
+  SITE_CONFIG,
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildServiceJsonLd,
+} from '@/lib/seo/site'
 
 type ServiceDetailPageProps = {
   children?: ReactNode
@@ -11,6 +18,9 @@ type ServiceDetailPageProps = {
   summary: string
   pageUrl: string
   primaryCta: string
+  problemHeading?: string
+  deliverablesHeading?: string
+  faqHeading?: string
   sections: {
     title: string
     body: string
@@ -34,105 +44,49 @@ export default function ServiceDetailPage({
   summary,
   pageUrl,
   primaryCta,
+  problemHeading = 'Operational Problems This Solves',
+  deliverablesHeading = 'Scope Deliverables & Owner Handoff',
+  faqHeading = 'Frequently Asked Questions',
   sections,
   deliverables,
   proof,
   faqs,
 }: ServiceDetailPageProps) {
-  const breadcrumbJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://3kpro.services',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Services',
-        item: 'https://3kpro.services/#services',
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: title,
-        item: pageUrl,
-      },
-    ],
-  }
+  const fullServiceName = `${title} ${mutedTitle}`.trim()
 
-  const serviceJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: title,
-    provider: {
-      '@type': 'ProfessionalService',
-      name: '3K Pro Services',
-      url: 'https://3kpro.services',
-      telephone: '+1-918-816-8832',
-    },
-    areaServed: ['Tulsa, OK', 'Broken Arrow, OK', 'Bixby, OK', 'Jenks, OK', 'Owasso, OK'],
-    url: pageUrl,
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', url: SITE_CONFIG.url },
+    { name: 'Services', url: `${SITE_CONFIG.url}/#services` },
+    { name: fullServiceName, url: pageUrl },
+  ])
+
+  const serviceJsonLd = buildServiceJsonLd({
+    name: fullServiceName,
     description: summary,
-  }
+    url: pageUrl,
+  })
 
-  const faqJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
-    })),
-  }
+  const faqJsonLd = buildFaqJsonLd(faqs)
 
   return (
-    <div className="op">
-      <OperatorStyles />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-
-      <nav className="topnav">
-        <Link href="/" className="logo">
-          <span className="sq" />3KPRO<span style={{ color: 'var(--faint)', fontWeight: 600 }}>·OS</span>
-        </Link>
-        <div className="nav-links">
-          <Link href="/#services" className="active">Services</Link>
-          <Link href="/#products">Products</Link>
-          <Link href="/#pricing">Pricing</Link>
-          <Link href="/#contact">Contact</Link>
-        </div>
-        <div className="nav-clock" />
-        <Link href="/#contact" className="btn nav-cta">Start</Link>
-      </nav>
+    <main>
+      <JsonLd data={breadcrumbJsonLd} />
+      <JsonLd data={serviceJsonLd} />
+      <JsonLd data={faqJsonLd} />
 
       <header className="pghead">
         <Link href="/#services" className="back">← Back to services</Link>
         <div className="eyebrow">{eyebrow}</div>
         <h1>
-          <span className="amb">{title}</span><br />
+          <span className="amb">{title}</span>{' '}
           <span className="out">{mutedTitle}</span>
         </h1>
         <p>{summary}</p>
-        <div className="hero-ctas" style={{ display: 'flex', gap: 16, marginTop: 38, flexWrap: 'wrap' }}>
-          <Link href="#contact" className="btn">{primaryCta}</Link>
-          <Link href="/#services" className="btn ghost">View all services</Link>
+        <div className="hero-ctas">
+          <AssessmentButton>{primaryCta}</AssessmentButton>
+          <a href={SITE_CONFIG.phoneHref} className="btn ghost">
+            Call {SITE_CONFIG.phoneDisplay}
+          </a>
         </div>
       </header>
 
@@ -140,9 +94,36 @@ export default function ServiceDetailPage({
         <div className="wrap tight">
           <div className="prod-grid" style={{ gridTemplateColumns: `repeat(${proof.length}, 1fr)` }}>
             {proof.map((item) => (
-              <div key={item.label} style={{ border: '1px solid var(--line)', background: 'var(--panel)', padding: '26px 24px' }}>
-                <div className="disp" style={{ fontWeight: 800, fontSize: 'clamp(1.6rem,3vw,2.2rem)', color: 'var(--ink)' }}>{item.value}</div>
-                <div style={{ fontFamily: 'var(--mono)', fontSize: 9.5, letterSpacing: '.18em', textTransform: 'uppercase', color: 'var(--faint)', marginTop: 10 }}>{item.label}</div>
+              <div
+                key={item.label}
+                style={{
+                  border: '1px solid var(--line)',
+                  background: 'var(--panel)',
+                  padding: '26px 24px',
+                }}
+              >
+                <div
+                  className="disp"
+                  style={{
+                    fontWeight: 800,
+                    fontSize: 'clamp(1.6rem,3vw,2.2rem)',
+                    color: 'var(--ink)',
+                  }}
+                >
+                  {item.value}
+                </div>
+                <div
+                  style={{
+                    fontFamily: 'var(--mono)',
+                    fontSize: 9.5,
+                    letterSpacing: '.18em',
+                    textTransform: 'uppercase',
+                    color: 'var(--faint)',
+                    marginTop: 10,
+                  }}
+                >
+                  {item.label}
+                </div>
               </div>
             ))}
           </div>
@@ -152,8 +133,8 @@ export default function ServiceDetailPage({
       <section style={{ background: 'var(--panel)' }}>
         <div className="wrap">
           <div className="sec-head">
-            <span className="tagchip">01 / Fix the drag</span>
-            <h2 className="h2">What this <span className="out">fixes.</span></h2>
+            <span className="tagchip">01 / Problem &amp; Fit</span>
+            <h2 className="h2">{problemHeading}</h2>
           </div>
           <div className="dossier">
             {sections.map((section, index) => (
@@ -171,14 +152,14 @@ export default function ServiceDetailPage({
         <div className="wrap">
           <div className="sec-head">
             <span className="tagchip">02 / Deliverables</span>
-            <h2 className="h2">Built to <span className="out">handoff.</span></h2>
+            <h2 className="h2">{deliverablesHeading}</h2>
           </div>
           <div className="svc-grid">
             {deliverables.map((item, index) => (
               <div className="svc" key={item} style={{ clipPath: 'none' }}>
                 <div className="top">
                   <span className="num">0{index + 1}</span>
-                  <span className="st">ONLINE</span>
+                  <span className="st">INCLUDED</span>
                 </div>
                 <p style={{ marginTop: 20 }}>{item}</p>
               </div>
@@ -192,8 +173,8 @@ export default function ServiceDetailPage({
       <section style={{ background: 'var(--panel)' }}>
         <div className="wrap">
           <div className="sec-head">
-            <span className="tagchip">03 / Questions</span>
-            <h2 className="h2">Common <span className="out">questions.</span></h2>
+            <span className="tagchip">03 / FAQ</span>
+            <h2 className="h2">{faqHeading}</h2>
           </div>
           <div className="svc-grid cols-3">
             {faqs.map((faq) => (
@@ -208,33 +189,29 @@ export default function ServiceDetailPage({
 
       <section className="cta-band" id="contact">
         <div className="wrap">
-          <span className="tagchip">04 / Contact</span>
-          <h2 className="h2" style={{ marginTop: 26 }}>Start the <span className="amb">blueprint.</span></h2>
-          <p className="lede" style={{ marginTop: 18 }}>
-            Tell us what is broken, slow, unclear, or costing you leads. We will map the
-            first useful version and show you what to build.
-          </p>
-          <div className="contact-line">
-            <span style={{ color: 'var(--faint)' }}>Tulsa and Broken Arrow</span>
-            <a href="tel:+19188168832">918-816-8832</a>
-            <a href="mailto:james@3kpro.services">james@3kpro.services</a>
+          <div className="sec-head">
+            <span className="tagchip">04 / Contact</span>
+            <h2 className="h2">
+              Request a Written Scope <span className="amb">for Your Business</span>
+            </h2>
           </div>
-          <div className="contact-frame" style={{ marginTop: 32, maxWidth: 620 }}>
-            <ContactForm />
+          <div className="contact-split">
+            <div>
+              <p className="lede" style={{ marginTop: 0 }}>
+                Tell James what is broken, slow, unclear, or costing your business phone calls and quote requests. We will map a practical first scope within one business day.
+              </p>
+              <div className="contact-line">
+                <a href={SITE_CONFIG.phoneHref}>{SITE_CONFIG.phoneDisplay}</a>
+                <a href={SITE_CONFIG.emailHref}>{SITE_CONFIG.email}</a>
+                <span style={{ color: 'var(--faint)' }}>{SITE_CONFIG.serviceAreaSummary}</span>
+              </div>
+            </div>
+            <div className="assessment-form">
+              <ContactForm assessment operator />
+            </div>
           </div>
         </div>
       </section>
-
-      <footer className="foot">
-        <span>3KPRO Systems {'//'} Tulsa, Oklahoma {'//'} Remote capable</span>
-        <div className="links">
-          <Link href="/#services">Services</Link>
-          <Link href="/marketplace">Marketplace</Link>
-          <Link href="/pay">Quick Pay</Link>
-          <Link href="/privacy">Privacy</Link>
-          <Link href="/terms">Terms</Link>
-        </div>
-      </footer>
-    </div>
+    </main>
   )
 }

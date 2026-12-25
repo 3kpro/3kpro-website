@@ -1,24 +1,28 @@
 # 3K Pro Services
 
-3K Pro Services is a Tulsa-area systems studio for business websites, workflow automation, AI workspaces, technical strategy, and practical software operations.
+3K Pro Services builds high-converting business websites, local SEO foundations, and practical AI workflow systems for Tulsa and Broken Arrow service businesses and remote SMB operators.
 
 ## Primary URLs
 
 - Homepage: https://3kpro.services/
-- Website Preview Request: https://3kpro.services/sitepreview
-- Website Systems: https://3kpro.services/services/website-systems
-- Workflow Systems: https://3kpro.services/services/workflow-systems
+- Tulsa Website Design: https://3kpro.services/tulsa-web-design
+- Broken Arrow Web Design: https://3kpro.services/broken-arrow-web-design
+- Tulsa AI & Workflow Automation: https://3kpro.services/tulsa-ai-automation
+- $1,500 Local Estimate Capture Sprint: https://3kpro.services/services/local-estimate-capture
+- Business Website Design Systems: https://3kpro.services/services/website-systems
+- Workflow Automation Systems: https://3kpro.services/services/workflow-systems
 - AI Workspace Implementation: https://3kpro.services/services/ai-workspace-implementation
-- Operating Systems: https://3kpro.services/services/operating-systems
-- Marketplace: https://3kpro.services/marketplace
+- Technical Strategy & Cloud Architecture: https://3kpro.services/services/operating-systems
+- Labs / Tools Marketplace: https://3kpro.services/marketplace
 - Quick Pay: https://3kpro.services/pay
 
 ## Business Fit
 
-3K Pro Services works best with small businesses, local service firms, consultants, agencies, sales teams, and operators that need fewer manual workflows, clearer web conversion paths, and owner-ready technical systems.
+3K Pro Services works directly with local service companies, trades, contractors, professional practices, and small business teams across the Tulsa metro that need clear mobile estimate capture, local search foundations, and reliable workflow automation under their own accounts.
 
-## Contact
+## Canonical Contact & Service Area
 
+- Brand Name: 3K Pro Services
 - Email: james@3kpro.services
-- Phone: 918-816-8832
-- Service area: Tulsa, Broken Arrow, and remote SMB teams
+- Phone: (918) 816-8832
+- Service Area: Tulsa, Broken Arrow, Bixby, Jenks, Owasso, OK (Remote Capable)

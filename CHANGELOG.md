@@ -1,3 +1,27 @@
+## 2026-12-24 - 3kpro.services SEO & Local SMB Business Posture Remediation (`chore/seo-posture-remediation-2026-12`)
+
+- **Global Navigation, Brand & NAP Unification (P0):**
+  - Added canonical brand/NAP configuration in `lib/seo/site.ts` (`3K Pro Services`, `https://3kpro.services`, `(918) 816-8832` / `tel:+19188168832`, `james@3kpro.services`, `Tulsa, Broken Arrow, Bixby, Jenks, Owasso, OK (Remote Capable)`, strict Service Area Business posture with zero residential street/postal/geo coordinates published).
+  - Created unified `<Header />` (`components/Header.tsx`), `<Footer />` (`components/Footer.tsx`), `<SiteShell />` (`components/SiteShell.tsx`), and `<AssessmentButton />` (`components/AssessmentButton.tsx`) mounted in `app/layout.tsx`, with route-shell isolation (`lib/seo/routes.ts`) so standalone apps (`/admin`, `/sitepreview/[slug]`, `/cloud-ledger`, `/tv`, `/preview`, `/design-lab`, `/factory/incubator`) preserve their dedicated shells.
+  - Standardized primary nav links (`Services`, `Estimate Sprint`, `Work`, `Contact`, `Quick Pay`), primary CTA (`Request Assessment` opening the shared slide-over Assessment Drawer), responsive mobile menu toggle, multi-column footer (`Services`, `Service Areas`, `Labs / Tools`), and footer utility bar (`Marketplace`, `Privacy`, `Terms`, `© 2026 3K Pro Services — Tulsa & Broken Arrow, OK`).
+  - Removed duplicate per-page navbars and footers across `app/page.tsx`, `app/services/_components/ServiceDetailPage.tsx`, `app/services/ai-workspace-implementation/page.tsx`, `app/services/local-estimate-capture/page.tsx`, `app/marketplace/page.tsx`, `app/marketplace/[slug]/page.tsx`, `app/factory/page.tsx`, `app/parascanai/page.tsx`, `app/pay/page.tsx`, `components/legal/LegalPage.tsx`, and `app/sitepreview/page.tsx`.
+- **Homepage Server Component Refactor, Section Sequencing & Semantic Headings (P0 / SEO Phase 3):**
+  - Converted `app/page.tsx` into a Next.js Server Component with exact target metadata (`Tulsa Website Design, Local SEO & AI Automation | 3K Pro Services`) and exact semantic `<h1>` (`Website Design & Lead Capture for Tulsa and Broken Arrow Businesses`).
+  - Re-indexed homepage sections sequentially (`00 / Credibility` -> `01 / Services` -> `02 / Estimate Sprint` -> `03 / Client Work` -> `04 / Contact`) with `04 / Contact` in the final slot directly above `<Footer />` and plain-English service + city `<h2>`/`<h3>` headings (`SYS-01`..`SYS-04` and `REC-01`..`REC-03` preserved as visual `<span>` eyebrows).
+- **Technical SEO Foundations, Schema, Sitemap & Robots (P1):**
+  - Added reusable `<JsonLd />` (`components/seo/JsonLd.tsx`) injecting verified `ProfessionalService` JSON-LD in `app/layout.tsx` (automatically stripping unresolved `[OWNER_INPUT_REQUIRED: ...]` `sameAs` placeholders before JSON serialization) and complete `Service` + `BreadcrumbList` + `FAQPage` JSON-LD across all service and local money pages.
+  - Added dynamic `app/robots.ts` (allowing public pages, disallowing `/api/`, `/pay`, `/admin/`, `/portal/`, `/thank-you`, `/clients/`, `/preview/`, `/design-lab/`, `/tv`, `/sitepreview/`, and declaring `Sitemap: https://3kpro.services/sitemap.xml`) and removed conflicting static `public/robots.txt`.
+  - Updated `app/sitemap.ts` and `public/llms.txt` to include all indexable routes and exclude pre-release `"Coming Soon"` / `"In Development"` marketplace placeholders (marked `noindex` in `app/marketplace/[slug]/page.tsx`, plus `noindex` layouts on `app/preview/layout.tsx` and `app/design-lab/layout.tsx`).
+  - Removed unused legacy Xelora files (`lib/data/launch-templates.ts`, `lib/data/launch-templates.ts.backup`).
+- **ICP Decoupling & 3 Dedicated Local Money Pages (P2):**
+  - Decoupled `/marketplace` from the primary SMB top-nav and homepage conversion path into `<Footer />` (`Labs / Tools`) and added a standalone software catalog banner on `/marketplace` and `/marketplace/[slug]`.
+  - Shipped `/tulsa-web-design` (`app/tulsa-web-design/page.tsx`), `/broken-arrow-web-design` (`app/broken-arrow-web-design/page.tsx`), and `/tulsa-ai-automation` (`app/tulsa-ai-automation/page.tsx`) with unique local copy, `Service` + `BreadcrumbList` + `FAQPage` schema, internal links to `/services/*` and the `$1,500 Local Estimate Capture Sprint`, and 1-click links from `/` and `<Footer />`. Redirected legacy `/services/website-design-broken-arrow` (`308`) to `/broken-arrow-web-design` to prevent keyword cannibalization.
+- **Case Study & Gated Vertical Preview Scaffolding (P3):**
+  - Added `lib/data/proof.ts` and `components/proof/CaseStudyProofBlock.tsx` expanding *The Last Stop Shop* (`thelaststopshop.com`) into a structured **Problem → Build → Outcome** card with owner fill-in slots (`ownerQuote`, `verifiedMetric`) and a config-gated *Trades & Home Services Preview* slot (`TRADES_HOME_SERVICES_PREVIEW`) that suppresses unresolved placeholders on public pages.
+- **Verification & Tooling:**
+  - Added `"lint": "tsc --noEmit"` to `package.json` and hardened stderr handling in `ops/verify-publish.ps1` for Windows PowerShell 5.1.
+  - Verified `npm run lint` (`0` errors), `npm run build` (`82/82` static pages), `ops/verify-publish.ps1` (`PASS`), `709/709` live HTTP/HTML/JSON-LD/canonical/link assertions, and `38/38` headless Chromium desktop/mobile viewport and drawer checks (`0` overflow, `0` runtime exceptions).
+
 ## 2026-12-08 - Marketplace catalog refresh
 
 - Add Red Tape and misfire to the marketplace with direct links to the hosted app and the public tool repository.

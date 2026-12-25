@@ -4,22 +4,22 @@ import ServiceDetailPage from '../_components/ServiceDetailPage'
 const pageUrl = 'https://3kpro.services/services/operating-systems'
 
 export const metadata: Metadata = {
-  title: 'Operating Systems and Technical Strategy | 3K Pro Services',
+  title: 'Technical Strategy, Cloud Architecture & IT Advisory Tulsa | 3K Pro Services',
   description:
-    'Technical strategy, cloud architecture, AI workspace setup, and software planning for practical operators.',
+    'Technical strategy, cloud cost & architecture audits, vendor selection, and practical software roadmaps for Tulsa and Oklahoma operators.',
   alternates: {
     canonical: pageUrl,
   },
   openGraph: {
-    title: 'Operating Systems and Technical Strategy | 3K Pro Services',
+    title: 'Technical Strategy, Cloud Architecture & IT Advisory Tulsa | 3K Pro Services',
     description:
-      'Turn scattered tools, cloud decisions, software plans, and AI ideas into a practical operating roadmap.',
+      'Turn scattered cloud accounts, software tools, and technical debt into a clear operating roadmap.',
     url: pageUrl,
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: '3K Pro Services Operating Systems' }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: '3K Pro Services Technical Strategy & Cloud Architecture' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Operating Systems | 3K Pro Services',
+    title: 'Technical Strategy & Cloud Architecture | 3K Pro Services',
     description:
       'Technical strategy, cloud architecture, and software planning for practical operators.',
     images: ['/og-image.png'],
@@ -29,52 +29,54 @@ export const metadata: Metadata = {
 export default function OperatingSystemsPage() {
   return (
     <ServiceDetailPage
-      eyebrow="Operating systems"
-      title="Operating Systems"
-      mutedTitle="for practical operators"
-      summary="This is the planning layer for owners who need their tools, data, cloud, workflows, and AI direction to stop fighting each other. We turn scattered technical decisions into an executable roadmap."
+      eyebrow="Technical advisory // Tulsa & remote operators"
+      title="Technical Strategy & Cloud"
+      mutedTitle="for Practical Operators"
+      summary="Senior technical planning for business owners whose cloud bills, vendor tools, data stores, and internal workflows have grown tangled over time. We audit the stack and produce an executable build sequence."
       pageUrl={pageUrl}
-      primaryCta="Start systems blueprint"
+      primaryCta="Request Systems Audit"
+      problemHeading="Technical Debt & Cloud Sprawl We Untangle"
+      deliverablesHeading="Systems Audit & Architecture Deliverables"
       proof={[
-        { value: 'Audit', label: 'Current stack' },
-        { value: 'Roadmap', label: 'Build sequence' },
-        { value: 'Control', label: 'Owner clarity' },
+        { value: 'Audit', label: 'Current stack & risk review' },
+        { value: 'Roadmap', label: 'Prioritized build sequence' },
+        { value: 'Custody', label: 'Owner clarity & governance' },
       ]}
       sections={[
         {
-          title: 'The actual problem',
-          body: 'Most technical debt starts as reasonable short-term decisions. Over time, those decisions pile up until nobody knows which tool owns what, which system is trusted, or what should be built next.',
+          title: 'Untracked tools and unclear account custody',
+          body: 'Years of quick vendor signups leave owners paying overlapping cloud and SaaS bills without knowing which system holds authoritative customer data or who controls admin credentials.',
         },
         {
-          title: 'The build approach',
-          body: 'We review the current stack, expose the operational risk, separate urgent fixes from nice-to-have ideas, and define a build sequence that can actually be executed.',
+          title: 'Evidence-first architecture review',
+          body: 'We inspect your actual hosting, DNS, email routing, cloud spend, and operational bottlenecks, separating urgent reliability fixes from lower-priority wishlists.',
         },
         {
-          title: 'Where this fits',
-          body: 'Best fit for cloud cleanup, software planning, AI workspace direction, internal-tool roadmaps, vendor decisions, and technical leadership without a full-time CTO.',
+          title: 'Senior technical judgment without full-time CTO overhead',
+          body: 'Built for growing Tulsa-area and remote SMBs that need experienced infrastructure and software leadership before signing a major vendor contract or custom build.',
         },
       ]}
       deliverables={[
-        'Current-state audit of systems, tools, workflows, risk points, and ownership gaps.',
-        'Prioritized technical roadmap that separates urgent fixes, revenue opportunities, and later-phase work.',
-        'Architecture notes for cloud, data, AI workspace, or internal software decisions.',
-        'Executive summary the owner can use to make decisions without decoding technical noise.',
+        'Current-state inventory of domains, hosting, cloud resources, data flows, security gaps, and account ownership.',
+        'Prioritized technical roadmap separating immediate risk fixes, high-ROI automation, and later-phase software.',
+        'Concrete architecture recommendations across cloud, database, website, and AI workspace decisions.',
+        'Plain-English owner summary so leadership can approve budgets and vendor changes with confidence.',
       ]}
       faqs={[
         {
-          question: 'Is this fractional CTO work?',
+          question: 'Is this similar to fractional CTO advisory?',
           answer:
-            'Yes, for the size of business that needs senior technical judgment but does not need or want a full-time technical executive.',
+            'Yes, scoped specifically for small and mid-sized operators who need senior infrastructure and software judgment without hiring a full-time technical executive.',
         },
         {
-          question: 'Do you also build after the roadmap?',
+          question: 'Can 3K Pro Services implement the roadmap afterward?',
           answer:
-            'Yes, when the scope is a fit. The roadmap is designed to become implementation work, not a document that dies in a folder.',
+            'Yes, when the implementation fits our website, workflow automation, or AI workspace lanes. Every roadmap is written so either our studio or your internal team can execute it.',
         },
         {
-          question: 'What should we bring to the first session?',
+          question: 'What should we prepare before the first session?',
           answer:
-            'Bring the tools you use, the recurring problems, the bills or systems you do not trust, and the business goal behind the technical mess.',
+            'Bring a list of the software and cloud accounts you pay for, the recurring operational headaches slowing your staff down, and your primary business goal for the next two quarters.',
         },
       ]}
     />

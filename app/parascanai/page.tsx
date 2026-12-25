@@ -2,8 +2,6 @@
 
 import { motion } from "framer-motion";
 import { Check, Scale, FileText, Brain, Shield, Gavel } from "lucide-react";
-import SiteNav from '@/components/SiteNav';
-import SiteFooter from '@/components/SiteFooter';
 import CatalogStyles from '@/components/marketplace/CatalogStyles';
 
 const tiers = [
@@ -57,9 +55,8 @@ export default function ParascanPage() {
   const appUrl = process.env.NEXT_PUBLIC_PARASCAN_URL || "#";
 
   return (
-    <div id="top" className="op catalog-pages">
+    <div className="catalog-pages">
       <CatalogStyles />
-      <SiteNav />
       <main className="catalog-detail">
 
       {/* Beta Banner */}
@@ -259,7 +256,6 @@ export default function ParascanPage() {
       </section>
 
       </main>
-      <SiteFooter />
     </div>
   );
 }

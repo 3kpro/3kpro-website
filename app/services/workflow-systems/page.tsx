@@ -1,27 +1,28 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import ServiceDetailPage from '../_components/ServiceDetailPage'
 
 const pageUrl = 'https://3kpro.services/services/workflow-systems'
 
 export const metadata: Metadata = {
-  title: 'Workflow Systems and Automation | 3K Pro Services',
+  title: 'Tulsa Business Workflow Automation & Lead Follow-Up | 3K Pro Services',
   description:
-    'Automation, internal tools, reporting paths, and cleanup for small teams losing time to repeatable work.',
+    'Practical workflow automation, lead intake routing, internal tools, and owner-ready documentation for Tulsa and Oklahoma small businesses.',
   alternates: {
     canonical: pageUrl,
   },
   openGraph: {
-    title: 'Workflow Systems and Automation | 3K Pro Services',
+    title: 'Tulsa Business Workflow Automation & Lead Follow-Up | 3K Pro Services',
     description:
-      'Clean up repeatable business work with practical automation, internal tools, reporting paths, and owner-ready documentation.',
+      'Replace repetitive inbox and spreadsheet work with reliable automation, internal tools, and owner-ready documentation.',
     url: pageUrl,
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: '3K Pro Services Workflow Systems' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Workflow Systems | 3K Pro Services',
+    title: 'Workflow Automation Systems | 3K Pro Services',
     description:
-      'Automation, internal tools, reporting paths, and cleanup for teams losing time to repeatable work.',
+      'Automation, internal tools, reporting paths, and cleanup for small teams losing time to repeatable work.',
     images: ['/og-image.png'],
   },
 }
@@ -29,54 +30,72 @@ export const metadata: Metadata = {
 export default function WorkflowSystemsPage() {
   return (
     <ServiceDetailPage
-      eyebrow="Workflow systems"
-      title="Workflow Systems"
-      mutedTitle="for repeatable work"
-      summary="When work depends on memory, inbox archaeology, or five disconnected spreadsheets, the business is paying a tax every day. We map the repeatable work and build the simplest system that removes drag."
+      eyebrow="Workflow automation // Tulsa & remote SMBs"
+      title="Workflow Automation"
+      mutedTitle="for Repeatable Business Work"
+      summary="When customer follow-up, quoting, or weekly reporting depends on memory and five disconnected spreadsheets, good staff spend their week on copy-paste chores. We map the bottleneck and build a reliable automated path."
       pageUrl={pageUrl}
-      primaryCta="Start workflow blueprint"
+      primaryCta="Request Workflow Assessment"
+      problemHeading="Where Manual Admin Slows Down Small Teams"
+      deliverablesHeading="Workflow Map, Automation Build & Runbook"
       proof={[
-        { value: 'Map', label: 'Current process' },
-        { value: 'Build', label: 'Useful automation' },
-        { value: 'Handoff', label: 'Docs and ownership' },
+        { value: 'Map', label: 'Trigger-to-outcome blueprint' },
+        { value: 'Automate', label: 'Reliable tool handoffs' },
+        { value: 'Handoff', label: 'Owner runbooks & controls' },
       ]}
       sections={[
         {
-          title: 'The actual problem',
-          body: 'Manual handoffs, duplicate entry, unclear ownership, and buried status updates create operational drag. The issue is usually not effort. It is that the system is making good people do low-value work.',
+          title: 'Dropped handoffs and duplicate data entry',
+          body: 'Manual copy-pasting between web forms, email inboxes, spreadsheets, and accounting or CRM tools introduces delays and missed follow-ups every week.',
         },
         {
-          title: 'The build approach',
-          body: 'We identify the repeatable loop, decide what should be automated, what should stay human, and where the record of truth belongs. Then we build the smallest reliable version.',
+          title: 'Human approval where judgment matters',
+          body: 'We automate repetitive routing, notifications, and drafting steps while keeping human approval gates around pricing, customer messaging, and financial actions.',
         },
         {
-          title: 'Where this fits',
-          body: 'Best fit for lead intake, quoting, onboarding, reporting, admin follow-up, customer updates, internal dashboards, and recurring office work.',
+          title: 'Practical first targets',
+          body: 'Ideal for estimate intake routing, missed-inquiry follow-up, client onboarding checklists, job status notifications, and weekly owner reporting.',
         },
       ]}
       deliverables={[
-        'Workflow map showing the trigger, owner, data source, decision point, and output.',
-        'Automation or internal tool that removes one measurable repeat-work bottleneck.',
-        'Reporting path or dashboard where the owner can see status without asking three people.',
-        'Runbook and handoff docs so the system can be operated after launch.',
+        'Workflow map documenting every trigger, data source, human approval gate, and output destination.',
+        'Working integration or internal utility eliminating one high-friction weekly bottleneck.',
+        'Clear status visibility so the owner can verify runs and exceptions without digging through threads.',
+        'Plain-English runbook and recovery instructions so your team controls the workflow after launch.',
       ]}
       faqs={[
         {
-          question: 'Do you automate everything?',
+          question: 'Do you try to automate every part of our business at once?',
           answer:
-            'No. Bad automation creates faster confusion. We automate the repeatable pieces and keep human review where judgment, risk, or customer tone matters.',
+            'No. Over-automating creates brittle operations. We start with one high-volume bottleneck, verify reliability, and keep human review where customer tone or pricing judgment matters.',
         },
         {
-          question: 'What tools do you connect?',
+          question: 'Which business tools can you connect?',
           answer:
-            'It depends on the business. Common targets include forms, email, spreadsheets, CRM, payment tools, project tools, and internal databases.',
+            'Common integrations include website forms, Google Workspace or Microsoft 365 email, spreadsheets, CRMs, Stripe billing, scheduling tools, and SQL databases.',
         },
         {
-          question: 'What is a good first workflow?',
+          question: 'What is the best first workflow to tackle?',
           answer:
-            'Lead intake, quote follow-up, customer onboarding, status reporting, or any task your team repeats weekly with the same steps and the same frustration.',
+            'Start with lead intake and quote follow-up, customer onboarding, or any weekly reporting chore that follows the exact same steps every time.',
         },
       ]}
-    />
+    >
+      <section>
+        <div className="wrap tight">
+          <p className="lede">
+            Looking for Oklahoma-specific AI workflow examples or full team workspaces? Explore{' '}
+            <Link href="/tulsa-ai-automation" style={{ color: 'var(--amber)', textDecoration: 'underline' }}>
+              Tulsa AI &amp; workflow automation
+            </Link>{' '}
+            or see our{' '}
+            <Link href="/services/ai-workspace-implementation" style={{ color: 'var(--amber)', textDecoration: 'underline' }}>
+              AI Workspace Implementation packages
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+    </ServiceDetailPage>
   )
 }

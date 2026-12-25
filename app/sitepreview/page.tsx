@@ -81,22 +81,6 @@ export default function SitePreviewPage() {
           backgroundSize: '64px 64px, 64px 64px, 100% 100%',
         }}
       >
-        <header className="border-b border-white/[0.06] bg-[#08080a]/82 backdrop-blur-xl">
-          <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-6 lg:px-8">
-            <Link href="/" className="text-lg font-black uppercase text-white">
-              3KPRO.SERVICES
-            </Link>
-            <nav className="flex items-center gap-5 text-xs font-semibold uppercase text-white/68">
-              <Link href="/services/website-systems" className="hidden transition hover:text-white sm:inline">
-                Website systems
-              </Link>
-              <Link href="/pay" className="transition hover:text-white">
-                Quick Pay
-              </Link>
-            </nav>
-          </div>
-        </header>
-
         <main className="mx-auto max-w-7xl px-5 py-16 sm:px-6 lg:px-8">
           <section className="grid gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
             <div className="pt-4">

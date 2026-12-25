@@ -51,7 +51,7 @@ export default function IncubatorPage() {
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="flex items-center gap-4 mb-8">
-          <Link href="/factory" className="p-2 hover:bg-slate-800 rounded-lg transition-colors text-slate-400 hover:text-white">
+          <Link href="/marketplace" className="p-2 hover:bg-slate-800 rounded-lg transition-colors text-slate-400 hover:text-white">
             <ArrowLeft className="w-6 h-6" />
           </Link>
           <div>

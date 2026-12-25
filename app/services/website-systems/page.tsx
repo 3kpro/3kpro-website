@@ -1,28 +1,29 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import CaseStudyProofBlock from '@/components/proof/CaseStudyProofBlock'
 import ServiceDetailPage from '../_components/ServiceDetailPage'
 
 const pageUrl = 'https://3kpro.services/services/website-systems'
 
 export const metadata: Metadata = {
-  title: 'Tulsa Website Design for Local Businesses | 3K Pro Services',
+  title: 'Tulsa Business Website Design & Local SEO Systems | 3K Pro Services',
   description:
-    'Premium business websites, landing pages, local SEO foundations, quote flows, and launch handoff systems for Tulsa and Broken Arrow businesses.',
+    'High-converting business websites, service pages, local SEO foundations, mobile quote flows, and client-owned handoffs for Tulsa and Broken Arrow businesses.',
   alternates: {
     canonical: pageUrl,
   },
   openGraph: {
-    title: 'Tulsa Website Design for Local Businesses | 3K Pro Services',
+    title: 'Tulsa Business Website Design & Local SEO Systems | 3K Pro Services',
     description:
-      'Build a business website that captures leads, explains the offer clearly, and gives local customers an easy next step.',
+      'Build a business website that captures leads, explains the offer clearly, and gives Tulsa and Broken Arrow customers an easy next step.',
     url: pageUrl,
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: '3K Pro Services Website Systems' }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: '3K Pro Services Website Design Systems' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Website Systems | 3K Pro Services',
+    title: 'Business Website Design & Local SEO | 3K Pro Services',
     description:
-      'Premium business sites, landing pages, local SEO foundations, conversion paths, and handoff docs.',
+      'High-converting business sites, local SEO foundations, mobile quote paths, and handoff docs.',
     images: ['/og-image.png'],
   },
 }
@@ -30,70 +31,95 @@ export const metadata: Metadata = {
 export default function WebsiteSystemsPage() {
   return (
     <>
-    <div style={{background:'#15120c',color:'#fff',padding:'1rem',textAlign:'center'}}>
-      Local Estimate Capture Sprint: $1,500 total, $750 to start. <Link href="/services/local-estimate-capture" style={{ color: 'var(--amber)', textDecoration: 'underline' }}>See scope and request an assessment →</Link>
-    </div>
-    <ServiceDetailPage
-      eyebrow="Website systems"
-      title="Website Design"
-      mutedTitle="for Tulsa businesses"
-      summary="Your website should not be a brochure nobody trusts. It should explain the offer, prove you are real, capture the right lead, and give your team a clean handoff path after launch."
-      pageUrl={pageUrl}
-      primaryCta="Request an assessment"
-      proof={[
-        { value: '3', label: 'Core conversion paths' },
-        { value: 'Local', label: 'Tulsa and Broken Arrow SEO' },
-        { value: 'Launch', label: 'Owner-ready handoff' },
-      ]}
-      sections={[
-        {
-          title: 'The actual problem',
-          body: 'Most local business websites fail quietly. They look acceptable, but they do not explain the service fast enough, do not make quoting easy, and do not support follow-up once a customer reaches out.',
-        },
-        {
-          title: 'The build approach',
-          body: 'We structure the site around the offer, the service area, proof, quote capture, and the first operational handoff. The goal is not pretty pages. The goal is a working lead path.',
-        },
-        {
-          title: 'Where this fits',
-          body: 'Best fit for service businesses, consultants, operators, and small teams that need a sharper web presence without buying a bloated agency retainer.',
-        },
-      ]}
-      deliverables={[
-        'Positioned homepage and service pages matched to how customers actually search and decide.',
-        'Mobile-first quote or contact path with clear next steps and reduced friction.',
-        'Local SEO basics: service-area language, metadata, internal links, sitemap coverage, and structured data where appropriate.',
-        'Launch handoff notes so the owner knows what changed, where leads go, and what to check next.',
-      ]}
-      faqs={[
-        {
-          question: 'Is this just a prettier website?',
-          answer:
-            'No. The visual layer matters, but the work is offer clarity, lead capture, local trust, and operational handoff. A pretty dead end is still a dead end.',
-        },
-        {
-          question: 'Can you fix an existing site instead of rebuilding?',
-          answer:
-            'Yes, if the domain, hosting, content, and technical foundation are worth saving. If the old setup is slower than starting clean, we will say that early.',
-        },
-        {
-          question: 'What does the first version usually include?',
-          answer:
-            'A focused homepage, key service content, local SEO foundations, contact or quote flow, analytics basics, and launch documentation.',
-        },
-      ]}
-    >
-      <section style={{ background: 'var(--panel)' }}>
-        <div className="wrap">
-          <div className="sec-head"><span className="tagchip">Client work</span><h2 className="h2">A site built for <span className="out">real requests.</span></h2></div>
-          <div className="dossier"><div className="row"><span className="id">Tulsa area</span><h3>The Last Stop Shop</h3><div>
-            <p>We helped move this mobile mechanic website to its own hosting and prepared its local search foundations. Customers can review services, request an appointment, and find payment options from their phone.</p>
-            <a className="btn ghost" style={{ marginTop: 20 }} href="https://thelaststopshop.com/" target="_blank" rel="noopener noreferrer">Visit The Last Stop Shop</a>
-          </div></div></div>
-          <p style={{ marginTop: 28 }}>For a focused starting scope, explore the <Link href="/services/local-estimate-capture" style={{ color: 'var(--amber)', textDecoration: 'underline' }}>Local Estimate Capture Sprint</Link>. Serving Broken Arrow? See our <Link href="/services/website-design-broken-arrow" style={{ color: 'var(--amber)', textDecoration: 'underline' }}>Broken Arrow website design page</Link>.</p>
+      <div className="standalone-banner">
+        <div className="standalone-banner-inner">
+          <div>
+            <span className="tag">Starting Sprint</span>
+            <span>Local Estimate Capture Sprint: $1,500 total ($750 to start after written scope approval).</span>
+          </div>
+          <Link href="/services/local-estimate-capture">See Sprint Scope →</Link>
         </div>
-      </section>
-    </ServiceDetailPage>
+      </div>
+
+      <ServiceDetailPage
+        eyebrow="Website systems // Tulsa & Broken Arrow"
+        title="Business Website Design"
+        mutedTitle="for Tulsa & Broken Arrow"
+        summary="Your website should explain what you offer in five seconds, prove you serve the local area, capture mobile calls and estimate requests, and leave you in full control of your domain and hosting."
+        pageUrl={pageUrl}
+        primaryCta="Request Assessment"
+        problemHeading="Why Local Business Websites Lose Calls & Quotes"
+        deliverablesHeading="Website Build Deliverables & Local SEO Handoff"
+        proof={[
+          { value: 'Mobile', label: 'Tap-to-call & estimate capture' },
+          { value: 'Local SEO', label: 'Tulsa & Broken Arrow structure' },
+          { value: 'Custody', label: 'Client-owned domain & hosting' },
+        ]}
+        sections={[
+          {
+            title: 'Unclear service positioning costs local leads',
+            body: 'Many small business websites bury their actual service area, phone number, and primary offer underneath generic filler. Visitors on phones bounce back to Google and call the next contractor.',
+          },
+          {
+            title: 'Built around search intent and customer action',
+            body: 'We organize pages around the specific services you perform and the Tulsa-area cities you serve, paired with verified inquiry routing directly to your inbox.',
+          },
+          {
+            title: 'Right-sized for local operators',
+            body: 'Designed for contractors, home-service trades, mechanics, professional firms, and local operators who want a working lead asset under their own accounts.',
+          },
+        ]}
+        deliverables={[
+          'Positioned homepage and service pages aligned to how Tulsa and Broken Arrow customers search and compare providers.',
+          'Mobile-first estimate and phone contact paths tested on desktop and iPhone viewports.',
+          'Local SEO foundations: canonical URLs, service-area metadata, XML sitemap, and ProfessionalService + Service JSON-LD schema.',
+          'Documented launch handoff covering hosting custody, email routing, and inquiry verification.',
+        ]}
+        faqs={[
+          {
+            question: 'Can you fix an existing website instead of starting from scratch?',
+            answer:
+              'Yes, when your existing domain, hosting, and codebase are worth keeping. During the assessment we check whether a targeted repair or a clean rebuild is faster and more reliable.',
+          },
+          {
+            question: 'What does a focused first version usually include?',
+            answer:
+              'A clear homepage, dedicated service content, mobile call and estimate capture flow, local SEO metadata and structured data, basic analytics events, and owner handoff documentation.',
+          },
+          {
+            question: 'Do I own the domain, hosting, and source code?',
+            answer:
+              'Yes. Client websites are deployed under client-controlled accounts with documented ownership and handoff notes.',
+          },
+        ]}
+      >
+        <section style={{ background: 'var(--panel)' }}>
+          <div className="wrap">
+            <div className="sec-head">
+              <span className="tagchip">Client Proof</span>
+              <h2 className="h2">
+                Verified Tulsa-Area <span className="out">Website Delivery</span>
+              </h2>
+            </div>
+            <CaseStudyProofBlock />
+            <p style={{ marginTop: 28, color: 'var(--dim)', lineHeight: 1.8 }}>
+              Looking for a focused starting package? Explore the{' '}
+              <Link href="/services/local-estimate-capture" style={{ color: 'var(--amber)', textDecoration: 'underline' }}>
+                $1,500 Local Estimate Capture Sprint
+              </Link>
+              , our{' '}
+              <Link href="/tulsa-web-design" style={{ color: 'var(--amber)', textDecoration: 'underline' }}>
+                Tulsa website design guide
+              </Link>
+              , or our{' '}
+              <Link href="/broken-arrow-web-design" style={{ color: 'var(--amber)', textDecoration: 'underline' }}>
+                Broken Arrow web design page
+              </Link>
+              .
+            </p>
+          </div>
+        </section>
+      </ServiceDetailPage>
     </>
   )
 }
